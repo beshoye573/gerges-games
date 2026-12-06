@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QX8FS9lrBUfap0gXrBWDL8B-VowLk2Jsza_pDUeQ6Ks" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<script src="assets/guard.js?v=4"></script>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>فيديوهات | Gerges Games</title>
+<meta name="description" content="كل فيديوهات جرجس في مكان واحد: جرجس جيمز، جرجس جيمز ٢، وهل تعلم — شورتس وفيديوهات طويلة بتشتغل جوه الصفحة من غير ما تسيب الموقع.">
+<link rel="icon" href="assets/logo-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gerges Games">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="فيديوهات | Gerges Games">
+<meta property="og:description" content="كل فيديوهات جرجس بتشتغل جوه الصفحة من غير ما تسيب الموقع.">
+<meta property="og:image" content="https://gergesgames.surge.sh/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0910;--surface:#16131c;--surface2:#1e1a26;--ink:#f7f3f1;--muted:#a49ca6;--hair:#2a2431;--teal:#73a89a;--red:#ff7b8a;--gold:#e8c66a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;padding:6px 0 16px;flex-wrap:wrap}
+  .topnav{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a,.topnav button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff}
+  .topnav a.on{background:rgba(59,127,209,.32);color:#fff;border-color:#5b9bea}
+  @media(max-width:560px){.topnav{width:100%;margin-inline-start:0;justify-content:flex-start}}
+  .logo-mark{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(115,168,154,.5)}
+  .brand{font-family:Bungee,system-ui,sans-serif;font-size:15px;text-decoration:none}
+  .hero{padding:6px 2px 14px}
+  .herorow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .hero h1{margin:0;font-size:26px}
+  .hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .heroart{width:78px;height:78px;flex:none;border-radius:20px;object-fit:cover;margin-inline-start:6px;box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07)}
+  @media (min-width:520px){ .heroart{width:96px;height:96px;border-radius:24px} }
+  .player{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--hair);background:#0f0c16;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1b1626,#0f0c16);cursor:pointer}
+  .player .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .player .ph .pl{position:relative;width:64px;height:64px;border-radius:50%;background:#73a89a;color:#06201b;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+  .nowtitle{font-size:15px;font-weight:800;margin:10px 2px 0}
+  .nowmeta{font-size:12.5px;color:var(--muted);margin:2px 2px 0}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--hair);background:var(--surface2);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .chip.on{background:var(--teal);color:#06201b;border-color:transparent}
+  .bar{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .search{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--hair);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;padding:0 14px}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(min-width:620px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}}
+  .vcard{display:block;text-align:start;background:var(--surface);border:1px solid var(--hair);border-radius:16px;overflow:hidden;padding:0;cursor:pointer;color:inherit;font:inherit;transition:transform .16s ease,border-color .16s ease}
+  .vcard:active{transform:scale(.98)}
+  .vcard .th{position:relative;aspect-ratio:16/9;background:#0f0c16;overflow:hidden}
+  .vcard .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .vcard .th .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}
+  .vcard .th .pl span{width:38px;height:38px;border-radius:50%;background:rgba(115,168,154,.92);color:#06201b;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .vcard .tt{font-size:12.5px;font-weight:800;line-height:1.35;padding:8px 9px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+  .vcard .mt{font-size:11px;color:var(--muted);padding:0 9px 9px}
+  .badge{position:absolute;top:6px;inset-inline-start:6px;background:rgba(11,9,16,.78);border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:10px;font-weight:800;padding:2px 8px;color:#e8c66a}
+  .more{display:block;width:100%;margin:16px auto 0;min-height:48px;border-radius:999px;border:1px solid var(--hair);background:var(--surface2);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+  .sk{background:linear-gradient(90deg,#191520,#221c2c,#191520);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:16px;height:120px}
+  @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
+  [hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="assets/skin.css?v=3">
+<link rel="stylesheet" href="assets/polish.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo-mark" src="assets/logo-mark.png" alt="">
+    <a class="brand" href="index.html">Gerges Games</a>
+    <nav class="topnav"><a href="index.html">الرئيسية</a><a class="on" href="videos.html">فيديوهات</a><a href="games.html">ألعاب</a><a href="matches.html">المباريات</a><a href="books.html">كتب</a><a href="explainers.html">فيديوهات الكتب</a><span data-auth-nav></span></nav>
+  </header>
+
+  <section class="hero">
+    <div class="herorow">
+      <img class="heroart" src="assets/gg-channels.webp" alt="" width="78" height="78" loading="eager" decoding="async">
+      <div>
+        <h1>فيديوهات</h1>
+        <p>كل فيديوهاتي في مكان واحد — دوس على أي فيديو يتشغل هنا على طول.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="player" id="player">
+    <div class="ph" id="ph">
+      <img id="phImg" src="assets/banner.jpg" alt="">
+      <div class="pl">▶</div>
+    </div>
+  </div>
+  <div class="nowtitle" id="nowTitle">اختار فيديو من تحت</div>
+  <div class="nowmeta" id="nowMeta"></div>
+
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="دوّر على فيديو…" autocomplete="off">
+  </div>
+
+  <div class="vgrid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <button class="more" id="more" type="button" hidden>شوف المزيد</button>
+</div>
+
+<script src="assets/auth.js?v=6"></script>
+<script src="assets/pwa.js?v=4"></script>
+<script src="assets/cloud.js?v=13"></script>
+<script src="assets/visits.js?v=4"></script>
+<script>
+(function () {
+  var PAGE = 24;
+  var st = { all: [], list: [], shown: PAGE, ch: 'all', q: '', now: null };
+  var gridEl = document.getElementById('grid'), moreEl = document.getElementById('more'),
+      chipsEl = document.getElementById('chips'), qEl = document.getElementById('q'),
+      playerEl = document.getElementById('player'), phEl = document.getElementById('ph'),
+      phImg = document.getElementById('phImg'), nowT = document.getElementById('nowTitle'),
+      nowM = document.getElementById('nowMeta');
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function niceDate(d) {
+    if (!d) return '';
+    var t = new Date(d);
+    if (isNaN(t.getTime())) return '';
+    var days = Math.floor((Date.now() - t.getTime()) / 86400000);
+    if (days <= 0) return 'النهاردة';
+    if (days === 1) return 'إمبارح';
+    if (days < 7) return 'قبل ' + ar(days) + ' أيام';
+    if (days < 30) return 'قبل ' + ar(Math.floor(days / 7)) + ' أسابيع';
+    return t.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' });
+  }
+
+  function build(state) {
+    var chs = (state && state.channels) || [];
+    var seen = {}, out = [];
+    chs.forEach(function (ch) {
+      var list = [];
+      try { list = window.GergesCloud ? window.GergesCloud.videosForChannel(ch, state.videos || []) : []; } catch (e) { list = []; }
+      list.forEach(function (v) {
+        var id = v.videoId || v.id;
+        if (!id || seen[id]) return;
+        seen[id] = 1;
+        out.push({ id: id, title: v.title || 'فيديو', thumb: v.thumb || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'), published: v.published || '', short: !!v.short, channel: ch.id, channelTitle: ch.title || ch.id });
+      });
+    });
+    (state && state.videos || []).forEach(function (v) {
+      var id = v.videoId; if (!id || seen[id]) return; seen[id] = 1;
+      var ch = chs.filter(function (c) { return c.id === v.channel; })[0];
+      out.push({ id: id, title: v.title || 'فيديو', thumb: v.thumb || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'), published: v.published || '', short: !!v.short, channel: v.channel || '', channelTitle: ch ? (ch.title || ch.id) : (v.channel || '') });
+    });
+    out.sort(function (a, b) { return String(b.published || '').localeCompare(String(a.published || '')); });
+    out.unshift({ id: 'explainer', local: 'assets/video/explainer.mp4', poster: 'assets/video/explainer-poster.jpg',
+      title: 'الفيديو التعريفي — جرجس جيمز', thumb: 'assets/video/explainer-poster.jpg',
+      published: '', short: false, channel: 'site', channelTitle: 'الموقع', pinned: true });
+    st.all = out;
+    paintChips(chs);
+    apply();
+  }
+
+  function paintChips(chs) {
+    var html = '<button class="chip on" data-ch="all" type="button">كل الفيديوهات <span style="opacity:.7">(' + ar(st.all.length) + ')</span></button>';
+    chs.forEach(function (ch) {
+      var n = st.all.filter(function (v) { return v.channel === ch.id; }).length;
+      if (!n) return;
+      html += '<button class="chip" data-ch="' + esc(ch.id) + '" type="button">' + esc(ch.title || ch.id) + ' <span style="opacity:.7">(' + ar(n) + ')</span></button>';
+    });
+    chipsEl.innerHTML = html;
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(chipsEl.querySelectorAll('.chip'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        st.ch = b.dataset.ch; st.shown = PAGE; apply();
+      });
+    });
+  }
+
+  function apply() {
+    var q = st.q.trim();
+    st.list = st.all.filter(function (v) {
+      if (st.ch !== 'all' && v.channel !== st.ch) return false;
+      if (q && v.title.indexOf(q) < 0) return false;
+      return true;
+    });
+    st.shown = Math.min(st.shown, Math.max(PAGE, st.shown));
+    draw();
+    if (!st.now && st.list.length) poster(st.list[0]);
+  }
+
+  function draw() {
+    var slice = st.list.slice(0, st.shown);
+    if (!slice.length) {
+      gridEl.innerHTML = '<div class="empty" style="grid-column:1/-1">مفيش فيديوهات بالبحث ده</div>';
+      moreEl.hidden = true;
+      return;
+    }
+    gridEl.innerHTML = slice.map(function (v, i) {
+      return '<button class="vcard" type="button" data-i="' + i + '">' +
+        '<div class="th"><img src="' + esc(v.thumb) + '" alt="" loading="lazy" decoding="async">' +
+          (v.short ? '<span class="badge">شورت</span>' : (v.pinned ? '<span class="badge">تعريفي</span>' : '')) +
+          '<div class="pl"><span>▶</span></div></div>' +
+        '<div class="tt">' + esc(v.title) + '</div>' +
+        '<div class="mt">' + esc(v.channelTitle) + (v.published ? ' · ' + niceDate(v.published) : '') + '</div>' +
+      '</button>';
+    }).join('');
+    Array.prototype.forEach.call(gridEl.querySelectorAll('.vcard'), function (b) {
+      b.addEventListener('click', function () { play(slice[+b.dataset.i]); });
+    });
+    moreEl.hidden = st.shown >= st.list.length;
+  }
+
+
+  function poster(v) {
+    if (!v) return;
+    st.now = v;
+    playerEl.innerHTML = '<div class="ph" id="ph"><img id="phImg" src="' + esc(v.thumb) + '" alt=""><div class="pl">▶</div></div>';
+    var ph = document.getElementById('ph');
+    if (ph) ph.addEventListener('click', function () { play(v); });
+    nowT.textContent = v.title;
+    nowM.textContent = v.channelTitle + (v.published ? ' · ' + niceDate(v.published) : '');
+  }
+  function play(v, silent) {
+    if (!v) return;
+    st.now = v;
+    if (v.local) {
+      playerEl.innerHTML = '<video src="' + esc(v.local) + '" poster="' + esc(v.poster || '') + '" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>';
+      nowT.textContent = v.title;
+      nowM.textContent = 'فيديو تعريفي · ٠:٤٠';
+      if (!silent) { try { var vd = playerEl.querySelector('video'); if (vd) vd.play(); } catch (e) {} }
+      return;
+    }
+    playerEl.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(v.id) + '?rel=0&modestbranding=1&playsinline=1&autoplay=' + (silent ? '0' : '1') + '" title="' + esc(v.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    nowT.textContent = v.title;
+    nowM.textContent = v.channelTitle + (v.published ? ' · ' + niceDate(v.published) : '');
+    if (!silent) { try { playerEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+  }
+
+  if (phEl) phEl.addEventListener('click', function () { if (st.list.length) play(st.list[0]); });
+
+  moreEl.addEventListener('click', function () { st.shown += PAGE; draw(); });
+  qEl.addEventListener('input', function () { st.q = qEl.value || ''; st.shown = PAGE; apply(); });
+
+  function fail() {
+    gridEl.innerHTML = '<div class="empty" style="grid-column:1/-1">مش قادر أجيب الفيديوهات دلوقتي — جرّب تحدّث الصفحة.</div>';
+  }
+  if (!window.GergesCloud) { fail(); return; }
+  window.GergesCloud.loadSnapshot().then(function (snap) {
+    if (snap && snap.channels && snap.channels.length) build(snap);
+  }).catch(function () {});
+  window.GergesCloud.load().then(function (state) {
+    if (state && state.channels && state.channels.length) build(state);
+    else if (!st.all.length) fail();
+  }).catch(function () { if (!st.all.length) fail(); });
+})();
+</script>
+</body>
+</html>

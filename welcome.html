@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QX8FS9lrBUfap0gXrBWDL8B-VowLk2Jsza_pDUeQ6Ks" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>دخول — Gerges Games</title>
+<style>
+  :root{--bg:#0b0910;--surface:#141124;--hair:rgba(255,255,255,.09);--text:#f2eef6;--muted:#a79fb4;--mint:#7fe0c3;--blue:#3b7fd1}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;padding:18px 14px 34px}
+  .top{display:flex;align-items:center;gap:9px;justify-content:center;margin:4px 0 14px;direction:ltr}
+  .top img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(127,224,195,.5)}
+  .top span{font-weight:900;letter-spacing:.4px;font-size:17px}
+  .card{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--hair);border-radius:24px;padding:20px 18px 22px;box-shadow:0 22px 60px rgba(0,0,0,.5)}
+  .mascot{display:block;width:118px;height:auto;margin:0 auto 12px;border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1)}
+  h1{margin:0;text-align:center;font-size:24px}
+  .sub{margin:8px 0 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+  .btn{display:block;width:100%;min-height:52px;line-height:52px;margin-top:12px;border:0;border-radius:999px;text-align:center;text-decoration:none;font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+  .btn.primary{background:var(--mint);color:#07231c}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.16);color:var(--text);font-weight:800}
+  .who{display:none;text-align:center}
+  .who.show{display:block}
+  .who b{color:var(--mint)}
+  .out{width:100%;min-height:46px;margin-top:14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.16);background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+  <div class="top"><img src="assets/logo-mark.png" alt=""><span>Gerges Games</span></div>
+
+  <main class="card">
+    <img class="mascot" src="assets/gg-hero.webp" alt="" width="118" height="157" loading="eager" decoding="async">
+
+    <div id="logged" class="who">
+      <h1>أهلاً <b id="loggedName"></b></h1>
+      <p class="sub">انت داخل خلاص. الموقع كله قدامك.</p>
+      <a class="btn primary" id="goSite" href="index.html">ادخل الموقع</a>
+      <button class="out" id="logout" type="button">خروج من الحساب</button>
+    </div>
+
+    <div id="gate">
+      <h1>أهلاً بيك في gerges games</h1>
+      <p class="sub">سجّل دخولك، أو اعمل حساب جديد في ثانية — الاسم والإيميل وكلمة سر.</p>
+      <a class="btn primary" id="goLogin" href="login.html">تسجيل دخول</a>
+      <a class="btn ghost" id="goSignup" href="signup.html">إنشاء حساب</a>
+    </div>
+  </main>
+
+<script src="assets/auth.js?v=6"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  function nextUrl() {
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('next') || ''; } catch (e) {}
+    try { q = decodeURIComponent(q); } catch (e) {}
+    if (/^\/?[A-Za-z0-9._\-]+\.html(\?[^#]*)?$/.test(q)) return q.replace(/^\//, '');
+    return 'index.html';
+  }
+
+  var next = nextUrl();
+  var withNext = function (page) { return page + (next === 'index.html' ? '' : '?next=' + encodeURIComponent(next)); };
+  $('goLogin').href = withNext('login.html');
+  $('goSignup').href = withNext('signup.html');
+
+  var session = null;
+  try { session = window.GergesAuth ? window.GergesAuth.current() : null; } catch (e) { session = null; }
+
+  if (session) {
+    $('loggedName').textContent = session.name || 'صاحبنا';
+    $('logged').classList.add('show');
+    $('gate').hidden = true;
+    $('goSite').href = next;
+  }
+
+  $('logout').addEventListener('click', function () {
+    try { if (window.GergesAuth) window.GergesAuth.logout(); } catch (e) {}
+    location.replace('welcome.html');
+  });
+})();
+</script>
+</body>
+</html>

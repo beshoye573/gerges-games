@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — قنوات جرجس</title>
+<style>
+  :root{--bg:#0b0910;--surface:#16131c;--surface2:#1e1a26;--ink:#f7f3f1;--muted:#a49ca6;--hair:#2a2431;--teal:#73a89a;--red:#ff7b8a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+  a{color:var(--teal)}
+  h1{font-size:32px;margin:6px 0 4px}
+  h2{font-size:19px;margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:18px;margin-top:16px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  textarea{width:100%;min-height:92px;padding:12px;border-radius:12px;border:1px solid var(--hair);background:var(--surface2);color:var(--ink);font:inherit;font-size:15px;resize:vertical}
+  textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .reqbox{margin-top:10px;padding:12px;border:1px solid var(--teal);border-radius:14px;background:rgba(115,168,154,.08)}
+  .reqbox .line{font-size:14.5px;font-weight:600}
+  input,select{width:100%;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--hair);background:var(--surface2);color:var(--ink);font:inherit;font-size:15px}
+  input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1 1 160px}
+  button{cursor:pointer;font:inherit}
+  .btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:var(--surface2);color:var(--ink);font-weight:600}
+  .btn.primary{background:var(--teal);color:#06201b;border-color:transparent;font-weight:700}
+  .btn.small{min-height:38px;padding:0 12px;font-size:13px;font-weight:500}
+  .btn.danger{color:var(--red)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .item{border:1px solid var(--hair);border-radius:14px;padding:12px;margin-top:10px;background:rgba(255,255,255,.02)}
+  .item .top{display:flex;align-items:center;gap:10px}
+  .item img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+  .grow{flex:1 1 auto;min-width:0}
+  .name{font-weight:600}
+  .url{font-size:12px;color:var(--muted);direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .note{margin-top:12px;font-size:14px;color:var(--teal);font-weight:600}
+  .err{color:var(--red);font-size:14px}
+  .banner{border:1px dashed var(--hair);border-radius:16px;padding:14px;margin-top:16px;color:var(--muted);font-size:14px}
+  .sulist{display:grid;gap:10px;margin-top:12px}
+  .surow{border:1px solid var(--hair);border-radius:14px;padding:10px 12px;background:var(--surface2)}
+  .suname{font-weight:700;font-size:14px}
+  .suemail{font-size:13px;word-break:break-all;margin-top:2px;opacity:.92}
+  .sudate{font-size:12px;color:var(--muted);margin-top:4px}
+  .vrow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--hair);padding:8px 0;font-size:14px}
+  .vrow .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff;font-size:13px;font-weight:700;text-decoration:none}
+  .pill:hover{background:rgba(59,127,209,.3);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a class="pill" href="index.html">← ارجع للموقع</a><span style="margin-inline-start:auto" data-auth-nav></span></p>
+  <h1>لوحة التحكم</h1>
+  <p class="muted">بتعدّل <bdi>channels.json</bdi> اللي الموقع بيقرأ منه.</p>
+
+  <section class="card" id="gate" hidden></section>
+
+  <div id="adminApp" hidden>
+
+  <div class="banner" id="saveNote">
+    أي تعديل بتعمله بيتحفظ فورًا في المتصفح ده، وبيظهر على الموقع هنا، وبيفضل بعد الريفريش. عشان يظهر لكل الزوار: دوس <bdi>نزّل channels.json</bdi> وارفع الملف مكان القديم على الاستضافة.
+  </div>
+
+  <section class="card">
+    <h2>ضيف قناة</h2>
+    <div class="row">
+      <div><label>اسم القناة</label><input id="newTitle" placeholder="جرجس جيمز"></div>
+      <div><label>لينك القناة</label><input id="newUrl" placeholder="https://www.youtube.com/@handle" dir="ltr"></div>
+    </div>
+    <div class="row">
+      <div><label>مسار اللوجو (اختياري)</label><input id="newLogo" placeholder="assets/logo.jpg" dir="ltr"></div>
+      <div><label>عدد المشتركين (اختياري)</label><input id="newSubs" placeholder="6K"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="addChannel">ضيف القناة</button></div>
+    <p class="err" id="addErr" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>القنوات</h2>
+    <div id="channelList"></div>
+  </section>
+
+  <section class="card">
+    <h2>ضيف فيديو</h2>
+    <div class="row">
+      <div><label>القناة</label><select id="videoChannel"></select></div>
+      <div><label>لينك الفيديو على يوتيوب</label><input id="videoUrl" placeholder="https://youtu.be/XXXXXXXXXXX" dir="ltr"></div>
+    </div>
+    <div class="row">
+      <div><label>عنوان الفيديو</label><input id="videoTitle" placeholder="عنوان الفيديو"></div>
+      <div><label>تاريخ النشر (اختياري)</label><input id="videoDate" placeholder="2026-12-01" dir="ltr"></div>
+      <div><label>صورة مصغرة (اختياري)</label><input id="videoThumb" placeholder="assets/thumbs/x.jpg" dir="ltr"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="addVideo">ضيف الفيديو</button></div>
+    <p class="err" id="videoErr" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>الفيديوهات</h2>
+    <div id="videoList"></div>
+  </section>
+
+  <section class="card">
+    <h2>ضيف منشور</h2>
+    <div class="row">
+      <div><label>القناة</label><select id="postChannel"></select></div>
+      <div><label>النوع</label><select id="postType"><option value="link">لينك</option><option value="image">صورة</option><option value="text">كلام</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>العنوان (اختياري)</label><input id="postTitle" placeholder="عنوان المنشور"></div>
+      <div><label>التاريخ (اختياري)</label><input id="postDate" placeholder="2026-12-01" dir="ltr"></div>
+    </div>
+    <label>اللينك (لو النوع لينك)</label><input id="postUrl" placeholder="https://..." dir="ltr">
+    <label>مسار الصورة (لو النوع صورة)</label><input id="postImage" placeholder="assets/posts/x.jpg" dir="ltr">
+    <label>نص المنشور (اختياري)</label><input id="postText" placeholder="نص قصير">
+    <div class="actions"><button class="btn primary" id="addPost">ضيف المنشور</button></div>
+    <p class="err" id="postErr" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>المنشورات</h2>
+    <div id="postList"></div>
+  </section>
+
+  <section class="card">
+    <h2>ملاحظات وطلبات</h2>
+    <p class="muted">اكتب طلبك بالعربي زي: «ضيف فيديو لقناة جرجس جيمز: https://youtu.be/...» أو «امسح قناة هل تعلم» أو «طلّع قناة هل تعلم فوق». هحوّله لأمر وأوريك تأكيد قبل التنفيذ.</p>
+    <textarea id="reqText" placeholder="اكتب طلبك هنا…"></textarea>
+    <div class="actions"><button class="btn primary" id="reqSend">حوّل الطلب</button></div>
+    <p class="err" id="reqErr" hidden></p>
+    <div id="reqConfirm" hidden></div>
+    <div id="notesList" style="margin-top:14px"></div>
+  </section>
+
+  <section class="card">
+    <h2>المسجلين <span class="muted" id="suCount"></span></h2>
+    <p class="muted">الناس اللي عملوا حساب على الموقع. بنحفظ الاسم والإيميل والتاريخ بس — كلمات السر بتفضل على متصفح كل واحد ومش بتترفع.</p>
+    <div class="actions">
+      <button class="btn" id="suRefresh">تحديث</button>
+      <button class="btn" id="suCopy">نسخ الإيميلات</button>
+    </div>
+    <p class="note" id="suNote" hidden></p>
+    <div class="sulist" id="suList"><p class="muted">بقرأ من السحابة…</p></div>
+  </section>
+
+
+  <section class="card">
+    <h2>الزيارات</h2>
+    <p class="muted">كل زيارة بتتسجّل بوقتها ونوع الجهاز والمتصفح والصفحة — من غير IP ومن غير أي بيانات شخصية. بيتحفظ آخر ٥٠٠ زيارة.</p>
+    <div class="row" id="visitStats" style="gap:10px;margin:6px 0 12px"></div>
+    <div id="visitList"><p class="muted">بقرأ من السحابة…</p></div>
+    <div class="actions"><button class="btn" id="visitsReload">حدّث</button></div>
+  </section>
+
+  <section class="card">
+    <h2>الفهرسة في جوجل (اختياري)</h2>
+    <p class="note">للفهرسة في جوجل: افتح <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a> وأضف الموقع <b dir="ltr">gergesgames.surge.sh</b>، وبعدها الصق كود التحقق في وسم <code dir="ltr">google-site-verification</code> في <code dir="ltr">index.html</code>.</p>
+    <p class="note">الموقع مبني أصلاً للفهرسة: فيه <code dir="ltr">robots.txt</code> و<code dir="ltr">sitemap.xml</code> ووسوم وصف وOpen Graph، واتبلّغ عنه لمحركات البحث. الفهرسة نفسها بتحصل على مزاج جوجل ومش مضمونة بسرعة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مفتاح الذكاء الاصطناعي (اختياري)</h2>
+    <p class="muted">لو حطيت مفتاح مجاني من Google AI Studio (يبدأ بـAIza) أو من Groq (يبدأ بـgsk_)، الشات هيجاوب على أي سؤال من غير حدود. من غير مفتاح، الشات بيستخدم مزوّد مجاني محدود (رد كل ٤٥ ثانية) وبيرد محليًا على أسئلة الموقع.</p>
+    <label>المفتاح</label>
+    <input id="aiKeyInput" dir="ltr" placeholder="AIza... أو gsk_...">
+    <div class="actions"><button class="btn" id="aiKeySave">احفظ المفتاح</button></div>
+    <p class="note" id="aiKeyNote" hidden></p>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary" id="save">احفظ التعديلات</button>
+    <button class="btn" id="download">نزّل channels.json</button>
+    <button class="btn" id="reload">امسح تعديلاتي وارجع للمنشور</button>
+  </div>
+  <p class="note" id="note" hidden></p>
+  </div>
+</div>
+
+<script src="assets/auth.js?v=6"></script>
+<script src="assets/pwa.js?v=4"></script>
+<script src="assets/cloud.js?v=13"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data = { site:{}, channels:[], videos:[] };
+
+function say(el, msg, isErr){
+  el.hidden = !msg; el.textContent = msg || ''; el.className = isErr ? 'err' : 'note';
+}
+
+async function load(){
+  let base = null;
+  try {
+    const res = await fetch('channels.json', {cache:'no-store'});
+    base = await res.json();
+  } catch (err) { base = null; }
+  let cloud = null;
+  try { cloud = await window.GergesCloud.load(); } catch (err) { cloud = null; }
+  data = cloud || base || { site:{}, channels:[], videos:[], posts:[] };
+  data.channels = data.channels || [];
+  data.videos = data.videos || [];
+  data.posts = data.posts || [];
+  data.notes = data.notes || [];
+  data.channels.sort((a,b) => (Number(a.order)||0) - (Number(b.order)||0));
+  render();
+  fillAiKey();
+  refreshSubs();
+  if(cloud) say($('note'), 'البيانات جاية من السحابة — أي تعديل بيتحفظ لكل الزوار.');
+  else say($('note'), 'مش قادر أوصل للسحابة دلوقتي، بستخدم النسخة المحلية. جرّب ريفريش.');
+}
+
+async function refreshSubs(){
+  try {
+    await window.GergesCloud.refreshStats(data.channels);
+    let cache = {};
+    try { cache = JSON.parse(localStorage.getItem('gerges.subs.cache.v1') || '{}'); } catch (e) {}
+    let changed = false;
+    data.channels.forEach(function (ch) {
+      const cid = ch.channelId || window.GergesCloud.idFromUrl(ch.url);
+      if (cid && cache[cid] && cache[cid].subs && cache[cid].subs !== ch.subs) { ch.subs = cache[cid].subs; changed = true; }
+    });
+    if (changed) {
+      render();
+      if (!sessionStorage.getItem('gerges.subs.wrote')) {
+        sessionStorage.setItem('gerges.subs.wrote', '1');
+        persist();
+      }
+    }
+  } catch (e) { /* بنسكت ونسيب الرقم المحفوظ */ }
+}
+
+function fillAiKey(){
+  const inp = $('aiKeyInput');
+  if(!inp) return;
+  inp.value = (data.site && data.site.aiKey) || '';
+}
+
+if($('aiKeySave')){
+  $('aiKeySave').onclick = function(){
+    data.site = data.site || {};
+    data.site.aiKey = $('aiKeyInput').value.trim();
+    say($('aiKeyNote'), data.site.aiKey ? 'اتحفظ ✓ الشات هيستخدم المفتاح ده.' : 'اتشال — الشات رجع للمزوّد المجاني.');
+    $('aiKeyNote').hidden = false;
+    persist();
+  };
+}
+
+function persist(){
+  if(window.GergesStore) window.GergesStore.save(data);
+  say($('note'), 'بيتحفظ على السحابة…');
+  window.GergesCloud.save(data).then(function(){
+    say($('note'), 'اتحفظ ✓ ظاهر لكل الزوار على السيت فورًا.');
+  }).catch(function(){
+    say($('note'), 'الحفظ على السحابة فشل. التعديل موجود على المتصفح بس — جرّب تاني.', true);
+  });
+  return true;
+}
+
+function render(){
+  const list = $('channelList');
+  list.innerHTML = data.channels.length ? data.channels.map((ch, i) => `
+    <div class="item">
+      <div class="top">
+        ${ch.logo ? `<img src="${esc(ch.logo)}" alt="">` : `<img alt="">`}
+        <div class="grow">
+          <div class="name">${esc(ch.title)}</div>
+          <div class="url">${esc(ch.url || 'مفيش لينك')}</div>
+        </div>
+        <div class="tools">
+          <button class="btn small" data-up="${i}" ${i===0?'disabled':''} aria-label="طلّع">↑</button>
+          <button class="btn small" data-down="${i}" ${i===data.channels.length-1?'disabled':''} aria-label="نزّل">↓</button>
+          <button class="btn small danger" data-del="${i}">امسح</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div><label>الاسم</label><input data-edit="title" data-i="${i}" value="${esc(ch.title)}"></div>
+        <div><label>اللينك</label><input data-edit="url" data-i="${i}" value="${esc(ch.url||'')}" dir="ltr"></div>
+        <div><label>اللوجو</label><input data-edit="logo" data-i="${i}" value="${esc(ch.logo||'')}" dir="ltr"></div>
+        <div><label>المشتركين</label><input data-edit="subs" data-i="${i}" value="${esc(window.GergesCloud.subsFor(ch))}" placeholder="بيتسحب من يوتيوب"></div>
+      </div>
+    </div>`).join('') : '<p class="muted">مفيش قنوات لسه.</p>';
+
+  list.querySelectorAll('[data-up]').forEach(b => b.onclick = () => move(Number(b.dataset.up), -1));
+  list.querySelectorAll('[data-down]').forEach(b => b.onclick = () => move(Number(b.dataset.down), 1));
+  list.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if(confirm('تمسح القناة دي من الموقع؟')) { data.channels.splice(Number(b.dataset.del),1); reorder(); render(); persist(); }
+  });
+  list.querySelectorAll('[data-edit]').forEach(inp => inp.oninput = () => {
+    const ch = data.channels[Number(inp.dataset.i)];
+    ch[inp.dataset.edit] = inp.value;
+    if(inp.dataset.edit === 'title' || inp.dataset.edit === 'url') render();
+    persist();
+  });
+
+  renderNotes();
+  $('videoChannel').innerHTML = data.channels.map(ch => `<option value="${esc(ch.id)}">${esc(ch.title)}</option>`).join('');
+  $('videoList').innerHTML = data.videos.length ? data.videos.map((v, i) => `
+    <div class="vrow">
+      <span class="t">${esc(v.title)}</span>
+      <span class="muted">${esc(v.published||'')}</span>
+      <button class="btn small danger" data-vdel="${i}">امسح</button>
+    </div>`).join('') : '<p class="muted">مفيش فيديوهات لسه.</p>';
+  $('videoList').querySelectorAll('[data-vdel]').forEach(b => b.onclick = () => {
+    if(confirm('تمسح الفيديو ده؟')) { data.videos.splice(Number(b.dataset.vdel),1); render(); persist(); }
+  });
+
+  $('postChannel').innerHTML = data.channels.map(ch => `<option value="${esc(ch.id)}">${esc(ch.title)}</option>`).join('');
+  $('postList').innerHTML = data.posts.length ? data.posts.map((p, i) => {
+    const ch = data.channels.find(c => c.id === p.channel);
+    const kind = p.type === 'image' ? 'صورة' : (p.type === 'link' ? 'لينك' : 'كلام');
+    return `<div class="vrow">
+      <span class="t">${esc(p.title || p.url || p.text || 'منشور')} <span class="muted">· ${esc(kind)} · ${esc(ch ? ch.title : '')}</span></span>
+      <button class="btn small danger" data-pdel="${i}">امسح</button>
+    </div>`;
+  }).join('') : '<p class="muted">مفيش منشورات لسه.</p>';
+  $('postList').querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => {
+    if(confirm('تمسح المنشور ده؟')) { data.posts.splice(Number(b.dataset.pdel),1); render(); persist(); }
+  });
+}
+
+function reorder(){ data.channels.forEach((ch,i) => ch.order = i + 1); }
+function move(i, dir){
+  const j = i + dir;
+  if(j < 0 || j >= data.channels.length) return;
+  const tmp = data.channels[i]; data.channels[i] = data.channels[j]; data.channels[j] = tmp;
+  reorder(); render(); persist();
+}
+
+function videoIdFrom(url){
+  const m = String(url).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{6,}$/.test(url.trim()) ? url.trim() : '');
+}
+
+$('addChannel').onclick = () => {
+  const title = $('newTitle').value.trim();
+  const url = $('newUrl').value.trim();
+  if(!title){ say($('addErr'), 'اكتب اسم القناة.', true); return; }
+  say($('addErr'), '');
+  data.channels.push({
+    id: 'ch-' + Date.now().toString(36),
+    title, url,
+    handle: '', subs: $('newSubs').value.trim(),
+    logo: $('newLogo').value.trim(),
+    channelId: window.GergesCloud.idFromUrl(url),
+    order: data.channels.length + 1
+  });
+  $('newTitle').value = ''; $('newUrl').value = ''; $('newLogo').value = ''; $('newSubs').value = '';
+  render();
+  persist();
+};
+
+$('addVideo').onclick = () => {
+  const vid = videoIdFrom($('videoUrl').value);
+  const title = $('videoTitle').value.trim();
+  if(!vid){ say($('videoErr'), 'حط لينك فيديو يوتيوب صحيح.', true); return; }
+  if(!title){ say($('videoErr'), 'اكتب عنوان الفيديو.', true); return; }
+  say($('videoErr'), '');
+  data.videos.push({
+    id: 'v-' + Date.now().toString(36),
+    channel: $('videoChannel').value,
+    videoId: vid, title,
+    published: $('videoDate').value.trim(),
+    views: 0,
+    thumb: $('videoThumb').value.trim()
+  });
+  $('videoUrl').value = ''; $('videoTitle').value = ''; $('videoDate').value = ''; $('videoThumb').value = '';
+  render();
+  persist();
+};
+
+$('addPost').onclick = () => {
+  const type = $('postType').value;
+  const url = $('postUrl').value.trim();
+  const image = $('postImage').value.trim();
+  const text = $('postText').value.trim();
+  if(type === 'link' && !url){ say($('postErr'), 'حط لينك المنشور.', true); return; }
+  if(type === 'image' && !image){ say($('postErr'), 'حط مسار الصورة (ارفع الصورة في assets/posts الأول).', true); return; }
+  if(type === 'text' && !text){ say($('postErr'), 'اكتب نص المنشور.', true); return; }
+  say($('postErr'), '');
+  data.posts.push({
+    id: 'p-' + Date.now().toString(36),
+    channel: $('postChannel').value,
+    type, url, image, text,
+    title: $('postTitle').value.trim(),
+    date: $('postDate').value.trim()
+  });
+  $('postUrl').value = ''; $('postImage').value = ''; $('postText').value = ''; $('postTitle').value = ''; $('postDate').value = '';
+  render();
+  persist();
+};
+
+function payload(){
+  reorder();
+  return JSON.stringify(data, null, 2);
+}
+
+$('download').onclick = () => {
+  const blob = new Blob([payload()], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'channels.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  say($('note'), 'نزّل الملف. ارفعه مكان channels.json القديم على الاستضافة.');
+};
+
+$('save').onclick = async () => {
+  const saved = persist();
+  if(!saved) return;
+  try {
+    const res = await fetch('api/channels', {method:'PUT', headers:{'Content-Type':'application/json'}, body: payload()});
+    if(!res.ok) throw new Error('no endpoint');
+    say($('note'), 'اتحفظ على السيرفر، وظاهر لكل الزوار.');
+  } catch (err) {
+    say($('note'), 'اتحفظ في المتصفح ده ✓. عشان يظهر لكل الزوار: دوس "نزّل channels.json" وارفع الملف مكان القديم على الاستضافة.');
+  }
+};
+
+$('reload').onclick = () => {
+  if(!confirm('هتمسح التعديلات المحفوظة على المتصفح ده وترجع للنسخة المنشورة؟')) return;
+  if(window.GergesStore) window.GergesStore.clear();
+  load();
+};
+
+
+const AI_ENDPOINT = 'https://text.pollinations.ai/openai';
+
+function findChannel(name){
+  const n = String(name || '').trim();
+  if(!n) return null;
+  return data.channels.find(c => c.id === n)
+    || data.channels.find(c => c.title === n)
+    || data.channels.find(c => c.title && (c.title.includes(n) || n.includes(c.title)))
+    || null;
+}
+function videoIdFrom(url){
+  const m = String(url || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{6,}$/.test(String(url||'').trim()) ? String(url).trim() : '');
+}
+
+/* بارسر محلي للأوامر الواضحة — بيشتغل من غير AI، فمابيعتمدش على حصة المزوّد */
+function localParse(text){
+  const t = String(text || '').trim();
+  if(!t) return null;
+  const url = (t.match(/https?:\/\/[^\s]+/) || [])[0] || '';
+  const chans = data.channels || [];
+  const findChan = function (s) {
+    /* بنجرب أطول اسم الأول عشان "جرجس جيمز ٢" ماتتحسبش "جرجس جيمز" */
+    const hits = chans.filter(function (c) { return c.title && s.indexOf(c.title) >= 0; });
+    hits.sort(function (a, b) { return String(b.title).length - String(a.title).length; });
+    return hits[0] || null;
+  };
+  const vid = url ? videoIdFrom(url) : '';
+  if(/(امسح|احذف|شيل|delete|remove)/i.test(t) && !vid){
+    const ch = findChan(t);
+    if(ch) return { action:'delete', target: ch.title, channel: ch.title };
+  }
+  if(/(طلّع|فوق|نزّل|تحت|up|down)/i.test(t)){
+    const ch = findChan(t);
+    if(ch) return { action:'reorder', channel: ch.title, target: ch.title, direction: /(طلّع|فوق|up)/i.test(t) ? 'up' : 'down' };
+  }
+  if(vid && /(فيديو|فيديوهات|video)/i.test(t)){
+    const ch = findChan(t) || chans[0];
+    if(ch) return { action:'add_video', channel: ch.title, url: url };
+  }
+  if(url && /(قناة|channel)/i.test(t)){
+    return { action:'add_channel', url: url, title: '', channel: '' };
+  }
+  return null;
+}
+
+async function parseRequest(text){
+  const system = [
+    'انت بتحوّل طلب صاحب موقع بالعربي المصري لأمر JSON بس، من غير أي كلام تاني.',
+    'المخطط: {"action":"add_channel|add_video|delete|reorder|note","channel":"اسم القناة","url":"لينك لو موجود","title":"عنوان لو موجود","target":"اسم القناة أو الفيديو المطلوب حذفه/تحريكه","direction":"up|down","note":"نص الملاحظة لو مفيش أمر"}',
+    'القنوات الموجودة: ' + data.channels.map(c => c.title).join(' | '),
+    'لو الطلب مش أمر واضح (زي "نزّل فيديو عن كذا" من غير لينك)، رجّع action = note واكتب الطلب في note.',
+    'مترجعش أي شرح، JSON بس.'
+  ].join('\n');
+  const ac = new AbortController();
+  const timer = setTimeout(function(){ ac.abort(); }, 22000);
+  let r;
+  try {
+    r = await fetch(AI_ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      signal: ac.signal,
+      body: JSON.stringify({model:'openai', messages:[{role:'system',content:system},{role:'user',content:text}], max_tokens:300})
+    });
+  } finally { clearTimeout(timer); }
+  if(!r.ok) throw new Error('ai ' + r.status);
+  const j = await r.json();
+  let out = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || '';
+  out = String(out).replace(/```json|```/g, '').trim();
+  const m = out.match(/\{[\s\S]*\}/);
+  if(!m) throw new Error('parse');
+  return JSON.parse(m[0]);
+}
+
+function describe(act){
+  const ch = findChannel(act.channel || act.target);
+  if(act.action === 'add_channel') return 'هضيف قناة جديدة: ' + (act.title || act.channel || act.url || '');
+  if(act.action === 'add_video') return 'هضيف فيديو لقناة ' + (ch ? ch.title : (act.channel || '؟')) + ': ' + (act.url || act.title || '');
+  if(act.action === 'delete') return 'همسح: ' + (act.target || act.channel || act.title || '');
+  if(act.action === 'reorder') return 'هحرّك ' + (act.target || act.channel || '') + (act.direction === 'down' ? ' لتحت' : ' لفوق');
+  return 'هسجّلها كملاحظة: ' + (act.note || '');
+}
+
+function applyAction(act){
+  const ch = findChannel(act.channel || act.target);
+  if(act.action === 'add_channel'){
+    data.channels.push({
+      id: 'ch-' + Date.now().toString(36),
+      title: (act.title || act.channel || 'قناة جديدة').trim(),
+      handle: '', url: act.url || '', subs: '', logo: '',
+      channelId: window.GergesCloud.idFromUrl(act.url || ''),
+      order: data.channels.length + 1
+    });
+  } else if(act.action === 'add_video'){
+    const vid = videoIdFrom(act.url);
+    if(!ch) throw new Error('مش لاقي القناة: ' + (act.channel || ''));
+    if(!vid) throw new Error('مفيش لينك فيديو صحيح');
+    data.videos.push({id:'v-' + Date.now().toString(36), channel: ch.id, videoId: vid, title: act.title || 'فيديو', published: '', views: 0, thumb: ''});
+  } else if(act.action === 'delete'){
+    const target = act.target || act.channel || '';
+    const byChannel = findChannel(target);
+    if(byChannel && (byChannel.title === target || byChannel.id === target)) {
+      data.channels = data.channels.filter(c => c.id !== byChannel.id);
+      data.videos = data.videos.filter(v => v.channel !== byChannel.id);
+    } else {
+      const before = data.videos.length;
+      data.videos = data.videos.filter(v => !(v.title && target && v.title.includes(target)));
+      if(data.videos.length === before) throw new Error('مش لاقي حاجة اسمها: ' + target);
+    }
+    reorder();
+  } else if(act.action === 'reorder'){
+    if(!ch) throw new Error('مش لاقي القناة: ' + (act.target || act.channel || ''));
+    const i = data.channels.indexOf(ch);
+    move(i, act.direction === 'down' ? 1 : -1);
+  } else {
+    data.notes = data.notes || [];
+    data.notes.unshift({id:'n-' + Date.now().toString(36), text: act.note || '', at: new Date().toISOString()});
+  }
+  render();
+  persist();
+}
+
+function renderNotes(){
+  const host = $('notesList');
+  if(!host) return;
+  data.notes = data.notes || [];
+  host.innerHTML = data.notes.length ? data.notes.map((n, i) =>
+    `<div class="vrow"><span class="t">${esc(n.text)}${n.at ? `<span class="muted" style="display:block;font-size:12px;opacity:.65;margin-top:2px">${esc(String(n.at).slice(0, 16).replace('T', ' '))}${n.from === 'visitor' ? ' · من زائر' : ''}</span>` : ''}</span><button class="btn small danger" data-ndel="${i}">امسح</button></div>`
+  ).join('') : '<p class="muted">مفيش ملاحظات محفوظة.</p>';
+  host.querySelectorAll('[data-ndel]').forEach(b => b.onclick = () => {
+    data.notes.splice(Number(b.dataset.ndel), 1);
+    render(); persist();
+  });
+}
+
+if($('reqSend')){
+  $('reqSend').onclick = async () => {
+    const text = $('reqText').value.trim();
+    if(!text){ say($('reqErr'), 'اكتب طلبك الأول.', true); return; }
+    say($('reqErr'), '');
+    $('reqSend').disabled = true;
+    const box = $('reqConfirm');
+    box.hidden = false;
+    box.innerHTML = '<div class="reqbox"><div class="line">بحوّل الطلب…</div></div>';
+    try{
+      let act = localParse(text);
+      if(!act) act = await parseRequest(text);
+      box.innerHTML = '<div class="reqbox"><div class="line">' + esc(describe(act)) + '</div>'
+        + '<div class="actions"><button class="btn primary" id="reqGo">نفّذ</button><button class="btn" id="reqNo">إلغاء</button></div></div>';
+      $('reqNo').onclick = () => { box.hidden = true; };
+      $('reqGo').onclick = () => {
+        try{
+          applyAction(act);
+          box.hidden = true;
+          $('reqText').value = '';
+          say($('note'), 'اتنفذ ✓ وبيتحفظ على السحابة…');
+        }catch(err){
+          box.hidden = true;
+          say($('reqErr'), err.message || 'مش قادر أنفّذ الطلب.', true);
+        }
+      };
+    }catch(err){
+      box.hidden = true;
+      say($('reqErr'), 'مش قادر أفهم الطلب دلوقتي. جرّب صيغة أبسط أو ضيفه بإيدك.', true);
+    }finally{
+      $('reqSend').disabled = false;
+    }
+  };
+}
+
+
+async function renderSignups(){
+  const list = $('suList'); if(!list) return;
+  const cnt = $('suCount');
+  list.innerHTML = '<p class="muted">بقرأ من السحابة…</p>';
+  let rec = null;
+  try { rec = await window.GergesCloud.load(); } catch(e){ rec = null; }
+  const rows = (rec && Array.isArray(rec.signups)) ? rec.signups.slice() : [];
+  try {
+    const q = JSON.parse(localStorage.getItem('gerges.signups.queue.v1') || '[]');
+    if(Array.isArray(q)) q.forEach(su => {
+      if(!rows.some(r => String(r.email||'').toLowerCase() === String(su.email||'').toLowerCase())) rows.push(su);
+    });
+  } catch(e){}
+  rows.sort((a,b) => String(b.ts||'').localeCompare(String(a.ts||'')));
+  cnt.textContent = rows.length ? `(${rows.length})` : '';
+  if(!rows.length){ list.innerHTML = '<p class="muted">مفيش تسجيلات لسه.</p>'; list.dataset.emails = ''; return; }
+  list.innerHTML = rows.map(r => {
+    let when = '';
+    try { when = r.ts ? new Date(r.ts).toLocaleString('ar-EG', {timeZone:'Africa/Cairo', dateStyle:'medium', timeStyle:'short'}) : ''; } catch(e){ when = r.ts || ''; }
+    return `<div class="surow">
+      <div class="suname">${esc(r.name || '—')}</div>
+      <div class="suemail" dir="ltr">${esc(r.email || '')}</div>
+      <div class="sudate">${esc(when)}${r.channel ? ' · ' + esc(r.channel) : ''}</div>
+    </div>`;
+  }).join('');
+  list.dataset.emails = rows.map(r => r.email).filter(Boolean).join('\n');
+}
+
+function boot(){
+  const auth = window.GergesAuth;
+  const session = auth ? auth.current() : null;
+  const owner = auth ? auth.isOwner() : false;
+  if(!owner){
+    document.getElementById('adminApp').hidden = true;
+    const gate = document.getElementById('gate');
+    gate.hidden = false;
+    gate.innerHTML = session
+      ? `<h2 style="margin-bottom:8px">مش مسموح</h2>
+         <p class="muted">الحساب <bdi>${esc(session.email)}</bdi> مش صاحب الموقع، فلوحة التحكم مقفولة عليه. تقدر تتفرج على الموقع بس.</p>
+         <div class="actions"><a class="btn primary" href="index.html">ارجع للموقع</a><button class="btn" id="gateOut">خروج</button></div>`
+      : `<h2 style="margin-bottom:8px">لوحة التحكم لصاحب الموقع بس</h2>
+         <p class="muted">سجّل الدخول بحساب صاحب الموقع عشان تضيف قنوات وفيديوهات.</p>
+         <div class="actions"><a class="btn primary" href="login.html">تسجيل الدخول</a><a class="btn" href="index.html">ارجع للموقع</a></div>`;
+    const out = document.getElementById('gateOut');
+    if(out) out.onclick = () => { auth.logout(); location.reload(); };
+    return;
+  }
+  document.getElementById('adminApp').hidden = false;
+  const suR = $('suRefresh'), suC = $('suCopy');
+  if(suR) suR.onclick = () => { say($('suNote'), ''); renderSignups(); };
+  if(suC) suC.onclick = async () => {
+    const txt = $('suList').dataset.emails || '';
+    if(!txt){ say($('suNote'), 'مفيش إيميلات تنسخها.', true); return; }
+    try { await navigator.clipboard.writeText(txt); say($('suNote'), `اتنسخوا: ${txt.split('\n').length} إيميل.`); }
+    catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); say($('suNote'), `اتنسخوا: ${txt.split('\n').length} إيميل.`); } catch(e2){ say($('suNote'), 'المتصفح رفض النسخ. حدّد الإيميلات بإيدك.', true); }
+      ta.remove();
+    }
+  };
+  renderSignups();
+  load().catch(() => {
+    document.querySelector('#adminApp').insertAdjacentHTML('beforeend',
+      '<p class="err">مش قادر أقرأ channels.json. لو بتفتح الملف من جهازك مباشرة، شغّل سيرفر محلي (python3 -m http.server).</p>');
+  });
+}
+
+boot();
+</script>
+
+<script>
+(function(){
+  /* نفس بين الزيارات اللي assets/visits.js بيكتب فيه — مش بين المحتوى */
+  var BIN = { id: '5Dik2YxvU9nfpL', key: '8ITrfWwc7kYee4esijYLJE1DgWyqjYaj', base: 'https://jsonstorage.com/' };
+  var listEl = document.getElementById('visitList');
+  var statsEl = document.getElementById('visitStats');
+  var btn = document.getElementById('visitsReload');
+  if (!listEl) return;
+
+  function esc2(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function cairoDay(iso){
+    try {
+      var d = new Date(iso);
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit' }).format(d);
+    } catch(e) { return ''; }
+  }
+  function when(iso){
+    try {
+      var d = new Date(iso);
+      return new Intl.DateTimeFormat('ar-EG', { timeZone:'Africa/Cairo', day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:true }).format(d);
+    } catch(e) { return iso; }
+  }
+  function chip(label, value, color){
+    return '<div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:10px 14px;min-width:110px">'
+      + '<div style="font-size:12px;color:#a79fb4">' + esc2(label) + '</div>'
+      + '<div style="font-size:22px;font-weight:900;color:' + (color || '#f7f3fb') + '">' + esc2(value) + '</div></div>';
+  }
+  function render(list){
+    var today = cairoDay(new Date().toISOString());
+    var todayCount = list.filter(function(v){ return cairoDay(v.t) === today; }).length;
+    var mob = list.filter(function(v){ return v.d === 'موبايل'; }).length;
+    var desk = list.filter(function(v){ return v.d === 'ديسكتوب'; }).length;
+    statsEl.innerHTML = chip('إجمالي الزيارات', list.length, '#8fe0ca')
+      + chip('النهاردة', todayCount, '#f0cd7a')
+      + chip('موبايل', mob, '#cfe4ff')
+      + chip('ديسكتوب', desk, '#cfe4ff');
+    if (!list.length) { listEl.innerHTML = '<p class="muted">مفيش زيارات مسجّلة لحد دلوقتي.</p>'; return; }
+    var last = list.slice(-20).reverse();
+    listEl.innerHTML = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'
+      + '<tr style="color:#a79fb4;text-align:start"><th style="text-align:start;padding:6px 4px">الوقت</th><th style="text-align:start">الجهاز</th><th style="text-align:start">المتصفح</th><th style="text-align:start">الصفحة</th></tr>'
+      + last.map(function(v){
+          return '<tr style="border-top:1px solid rgba(255,255,255,.08)">'
+            + '<td style="padding:6px 4px;white-space:nowrap">' + esc2(when(v.t)) + '</td>'
+            + '<td>' + esc2(v.d) + '</td><td>' + esc2(v.b) + '</td><td style="color:#8fe0ca">' + esc2(v.p) + '</td></tr>';
+        }).join('')
+      + '</table></div>';
+  }
+  async function load(){
+    listEl.innerHTML = '<p class="muted">بقرأ من السحابة…</p>';
+    try {
+      var r = await fetch(BIN.base + BIN.id + '?t=' + Date.now(), { cache: 'no-store' });
+      var d = r.ok ? await r.json() : null;
+      var list = (d && Array.isArray(d.visits)) ? d.visits : [];
+      render(list);
+    } catch (e) {
+      listEl.innerHTML = '<p class="muted">مش قادر أقرأ الزيارات دلوقتي — جرّب «حدّث».</p>';
+    }
+  }
+  if (btn) btn.addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QX8FS9lrBUfap0gXrBWDL8B-VowLk2Jsza_pDUeQ6Ks" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<script src="assets/guard.js?v=4"></script>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>فيديوهات الكتب | Gerges Games</title>
+<meta name="description" content="فيديوهات الكتب: شرح لكتب رفّ جرجس — الفكرة، وأغرب حاجة في الكتاب، ولقطات من جوه الصفحات.">
+<link rel="icon" href="assets/logo-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gerges Games">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="فيديوهات الكتب | Gerges Games">
+<meta property="og:description" content="شرح لكتب رفّ جرجس — الفكرة، وأغرب حاجة في الكتاب، ولقطات من جوه الصفحات.">
+<meta property="og:image" content="https://gergesgames.surge.sh/assets/gg-books.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0910;--surface:#16131c;--surface2:#1e1a26;--ink:#f7f3f1;--muted:#a49ca6;--hair:#2a2431;--teal:#73a89a;--red:#ff7b8a;--gold:#e8c66a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;padding:6px 0 16px;flex-wrap:wrap}
+  .topnav{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a,.topnav button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff}
+  .topnav a.on{background:rgba(59,127,209,.32);color:#fff;border-color:#5b9bea}
+  @media(max-width:560px){.topnav{width:100%;margin-inline-start:0;justify-content:flex-start}}
+  .logo-mark{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(115,168,154,.5)}
+  .brand{font-family:Bungee,system-ui,sans-serif;font-size:15px;text-decoration:none}
+  .hero{padding:6px 2px 14px}
+  .herorow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .hero h1{margin:0;font-size:26px}
+  .hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .heroart{width:78px;height:78px;flex:none;border-radius:20px;object-fit:cover;margin-inline-start:6px;box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07)}
+  @media (min-width:520px){ .heroart{width:96px;height:96px;border-radius:24px} }
+  .player{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--hair);background:#0f0c16;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .player .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1b1626,#0f0c16);cursor:pointer}
+  .player .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .player .ph .pl{position:relative;width:64px;height:64px;border-radius:50%;background:#73a89a;color:#06201b;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+  .nowtitle{font-size:15px;font-weight:800;margin:10px 2px 0}
+  .nowmeta{font-size:12.5px;color:var(--muted);margin:2px 2px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .nowmeta a{color:#9be6cf;text-decoration:none;font-weight:800}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(min-width:620px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}}
+  .vcard{display:block;text-align:start;background:var(--surface);border:1px solid var(--hair);border-radius:16px;overflow:hidden;padding:0;cursor:pointer;color:inherit;font:inherit;transition:transform .16s ease,border-color .16s ease}
+  .vcard:active{transform:scale(.98)}
+  .vcard .th{position:relative;aspect-ratio:16/9;background:#0f0c16;overflow:hidden}
+  .vcard .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .vcard .th .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}
+  .vcard .th .pl span{width:38px;height:38px;border-radius:50%;background:rgba(115,168,154,.92);color:#06201b;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .vcard .tt{font-size:12.5px;font-weight:800;line-height:1.35;padding:8px 9px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+  .vcard .mt{font-size:11px;color:var(--muted);padding:0 9px 9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .vcard .mt .dur{color:#9be6cf;font-weight:800}
+  .vcard.pending{cursor:default}
+  .vcard.pending .th .pl.none{background:rgba(11,9,16,.42)}
+  .vcard.pending .th .pl.none span{width:auto;height:auto;padding:5px 12px;border-radius:999px;background:rgba(11,9,16,.82);border:1px solid rgba(255,255,255,.16);color:#e8c66a;font-size:11px;font-weight:800}
+  .badge{position:absolute;top:6px;inset-inline-start:6px;background:rgba(11,9,16,.78);border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:10px;font-weight:800;padding:2px 8px;color:#e8c66a}
+  .badge.time{inset-inline-start:auto;inset-inline-end:6px}
+  .soon{margin-top:16px;background:var(--surface);border:1px solid var(--hair);border-radius:22px;padding:26px 18px 24px;text-align:center}
+  .soon img{width:118px;height:118px;border-radius:26px;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07)}
+  .soon h2{margin:14px 0 0;font-size:19px}
+  .soon p{margin:8px auto 0;max-width:44ch;color:var(--muted);font-size:13.5px}
+  .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+  .steps span{font-size:11.5px;font-weight:800;color:#cfc7db;background:var(--surface2);border:1px solid var(--hair);border-radius:999px;padding:5px 11px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;margin-top:18px;border-radius:999px;background:var(--teal);color:#06201b;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(115,168,154,.28)}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+  .sk{background:linear-gradient(90deg,#191520,#221c2c,#191520);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:16px;height:120px}
+  @keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
+  .eng{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 2px 0}
+  .ebtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--hair);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}
+  .ebtn.on{background:rgba(115,168,154,.22);border-color:#73a89a;color:#c9f2e4}
+  .ebtn .ico{font-size:15px;line-height:1}
+  .evw{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .evw b{color:var(--ink)}
+  .vw{font-size:11px;color:var(--muted);font-weight:700}
+  .cmts{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px}
+  .cbox textarea{width:100%;background:var(--surface2);border:1px solid var(--hair);border-radius:14px;color:var(--ink);font:inherit;font-size:13.5px;padding:10px 12px;resize:vertical;min-height:56px}
+  .crow{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .cwho{font-size:12px;color:var(--muted);font-weight:700}
+  .ebtn.send{margin-inline-start:auto;background:var(--teal);color:#06201b;border-color:transparent}
+  .clist{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+  .cmt{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:10px 12px}
+  .cmt .cn{font-size:12px;font-weight:800;color:#9be6cf}
+  .cmt .cd{font-size:11px;color:var(--muted);font-weight:600;margin-inline-start:6px}
+  .cmt .ct{font-size:13.5px;margin-top:4px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  [hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="assets/skin.css?v=3">
+<link rel="stylesheet" href="assets/polish.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo-mark" src="assets/logo-mark.png" alt="">
+    <a class="brand" href="index.html">Gerges Games</a>
+    <nav class="topnav"><a href="index.html">الرئيسية</a><a href="videos.html">فيديوهات</a><a href="games.html">ألعاب</a><a href="matches.html">المباريات</a><a href="books.html">كتب</a><a class="on" href="explainers.html">فيديوهات الكتب</a><span data-auth-nav></span></nav>
+  </header>
+
+  <section class="hero">
+    <div class="herorow">
+      <img class="heroart" src="assets/gg-books.webp" alt="" width="78" height="78" loading="eager" decoding="async">
+      <div>
+        <h1>فيديوهات الكتب</h1>
+        <p>كل كتاب من الرفّ ليه فيديو: الفكرة، وأغرب حاجة فيه، ولقطات من جوه الصفحات.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="player" id="player" hidden>
+    <div class="ph" id="ph">
+      <img id="phImg" src="assets/gg-books.webp" alt="">
+      <div class="pl">▶</div>
+    </div>
+  </div>
+  <div class="nowtitle" id="nowTitle" hidden></div>
+  <div class="nowmeta" id="nowMeta" hidden></div>
+
+  <div class="eng" id="eng" hidden>
+    <button class="ebtn" id="likeBtn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2 10h4v11H2zM7 21h9.6a2.4 2.4 0 0 0 2.35-1.9l1.45-6.6A2 2 0 0 0 18.45 10H14V5.6A2.6 2.6 0 0 0 11.4 3L7 10z"/></svg> <b id="likeN">٠</b></button>
+    <button class="ebtn" id="favBtn" type="button" aria-pressed="false"><span class="ico" id="favIco">☆</span> <span>المفضلة</span></button>
+    <span class="evw"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg> <b id="viewN">٠</b> مشاهدة</span>
+    <button class="ebtn" id="cmtBtn" type="button" aria-expanded="false" aria-controls="cmts"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/></svg> <b id="cmtN">٠</b></button>
+  </div>
+
+  <div class="cmts" id="cmts" hidden>
+    <div class="cbox">
+      <textarea id="cText" maxlength="500" placeholder="اكتب تعليق…" rows="2"></textarea>
+      <div class="crow"><span class="cwho" id="cWho"></span><button class="ebtn send" id="cSend" type="button">ابعث التعليق</button></div>
+    </div>
+    <div class="clist" id="cList"></div>
+  </div>
+
+  <div class="vgrid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+
+
+  <div class="soon" id="soon" hidden>
+    <img src="assets/gg-books.webp" alt="" width="118" height="118" loading="lazy" decoding="async">
+    <h2>لسه مفيش فيديوهات — أول فيديو جاي</h2>
+    <p>أول ما يخلص شرح أول كتاب هتلاقيه هنا على طول. لحد ساعتها الرفّ مستنيك.</p>
+    <div class="steps"><span>١. بنختار كتاب من الرفّ</span><span>٢. بنكتب سيناريو ٩٠ ثانية</span><span>٣. بنعمله فيديو بصوت وصور من الكتاب</span></div>
+    <a class="cta" href="books.html">شوف الرفّ</a>
+  </div>
+</div>
+
+<script src="assets/auth.js?v=6"></script>
+<script src="assets/pwa.js?v=4"></script>
+<script src="assets/visits.js?v=4"></script>
+<script>
+(function () {
+  var MANIFEST = 'assets/explainers.json?v=47';
+  var BOOKS = 'assets/books.json?v=326';
+  var st = { videos: [], covers: {}, titles: {}, now: null, list: [] };
+
+  /* ===== التفاعل: مشاهدات + لايك + مفضلة + تعليقات — تخزين حقيقي مشترك على jsonstorage.com ===== */
+  var BIN = { base: 'https://jsonstorage.com/', id: 'QERzgsyxXPtJ8z', key: 'a4Wbibbt8_A4-O51zXpG7GSMFBk2Edtu' };
+  var stats = { v: {} }, saving = false, pendingSave = false, saveFails = 0, cmtsOpen = false;
+
+  function deviceId() {
+    var k = 'gg.device', v = '';
+    try { v = localStorage.getItem(k) || ''; } catch (e) {}
+    if (!v) {
+      v = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      try { localStorage.setItem(k, v); } catch (e) {}
+    }
+    return v;
+  }
+  function myName() {
+    try {
+      var u = JSON.parse(localStorage.getItem('gerges.session.v1') || 'null');
+      if (u && (u.name || u.email)) return String(u.name || u.email.split('@')[0]).slice(0, 40);
+    } catch (e) {}
+    return 'زائر';
+  }
+  function rec(id) {
+    var v = stats.v[id];
+    if (!v || typeof v !== 'object') v = stats.v[id] = { views: 0, likes: [], favs: [], comments: [] };
+    if (!Array.isArray(v.likes)) v.likes = [];
+    if (!Array.isArray(v.favs)) v.favs = [];
+    if (!Array.isArray(v.comments)) v.comments = [];
+    if (typeof v.views !== 'number') v.views = 0;
+    return v;
+  }
+  function loadStats() {
+    return fetch(BIN.base + BIN.id + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.v && typeof j.v === 'object') stats.v = j.v; })
+      .catch(function () {});
+  }
+  function saveStats() {
+    if (saving) { pendingSave = true; return; }
+    saving = true;
+    fetch(BIN.base + BIN.id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Bin-Key': BIN.key },
+      body: JSON.stringify({ v: stats.v, at: new Date().toISOString() })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (ok) {
+      saving = false;
+      if (!ok) { if (saveFails++ < 2) { setTimeout(saveStats, 1500); } return; }
+      saveFails = 0;
+      if (pendingSave) { pendingSave = false; saveStats(); }
+    });
+  }
+  var EYE_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  function fmt(n) { return ar(n || 0); }
+  function renderEng(v) {
+    var engEl = document.getElementById('eng'), cmtsEl = document.getElementById('cmts');
+    if (!engEl || !cmtsEl) return;
+    if (!v) { engEl.hidden = true; cmtsEl.hidden = true; return; }
+    engEl.hidden = false; cmtsEl.hidden = !cmtsOpen;
+    var r = rec(v.id), d = deviceId(), n = myName();
+    document.getElementById('likeN').textContent = fmt(r.likes.length);
+    document.getElementById('viewN').textContent = fmt(r.views);
+    document.getElementById('cmtN').textContent = fmt(r.comments.length);
+    var liked = r.likes.indexOf(d) !== -1, faved = r.favs.indexOf(n) !== -1;
+    var lb = document.getElementById('likeBtn'), fb = document.getElementById('favBtn');
+    lb.classList.toggle('on', liked); lb.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    fb.classList.toggle('on', faved); fb.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    document.getElementById('favIco').textContent = faved ? '★' : '☆';
+    document.getElementById('cWho').textContent = 'بتعلّق باسم: ' + n;
+    var list = document.getElementById('cList');
+    if (!r.comments.length) {
+      list.innerHTML = '<div class="cmt"><div class="ct" style="color:var(--muted)">لسه مفيش تعليقات — كن أول واحد.</div></div>';
+    } else {
+      list.innerHTML = r.comments.slice(0, 60).map(function (c) {
+        return '<div class="cmt"><div><span class="cn">' + esc(c.n || 'زائر') + '</span><span class="cd">' + esc(niceDate(c.at)) + '</span></div>' +
+               '<div class="ct">' + esc(c.t || '') + '</div></div>';
+      }).join('');
+    }
+  }
+  function bumpView(v) {
+    if (!v) return;
+    var k = 'gg.viewed.' + v.id;
+    try { if (localStorage.getItem(k)) return; } catch (e) {}
+    var r = rec(v.id);
+    r.views = (r.views || 0) + 1;
+    try { localStorage.setItem(k, '1'); } catch (e) {}
+    renderEng(v); saveStats();
+  }
+  function toggleLike(v) {
+    if (!v) return;
+    var r = rec(v.id), d = deviceId(), i = r.likes.indexOf(d);
+    if (i >= 0) r.likes.splice(i, 1); else r.likes.push(d);
+    renderEng(v); saveStats();
+  }
+  function toggleFav(v) {
+    if (!v) return;
+    var r = rec(v.id), n = myName(), i = r.favs.indexOf(n);
+    if (i >= 0) r.favs.splice(i, 1); else r.favs.push(n);
+    renderEng(v); saveStats();
+  }
+  function addComment(v, text) {
+    if (!v) return false;
+    var t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+    if (!t) return false;
+    var r = rec(v.id);
+    r.comments.unshift({ n: myName(), t: t, at: new Date().toISOString() });
+    if (r.comments.length > 200) r.comments.length = 200;
+    renderEng(v); saveStats();
+    return true;
+  }
+  var gridEl = document.getElementById('grid'), soonEl = document.getElementById('soon'),
+      playerEl = document.getElementById('player'), nowT = document.getElementById('nowTitle'),
+      nowM = document.getElementById('nowMeta');
+
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function niceDate(d) {
+    if (!d) return '';
+    var t = new Date(d);
+    if (isNaN(t.getTime())) return '';
+    var days = Math.floor((Date.now() - t.getTime()) / 86400000);
+    if (days <= 0) return 'النهاردة';
+    if (days === 1) return 'إمبارح';
+    if (days < 7) return 'قبل ' + ar(days) + ' أيام';
+    if (days < 30) return 'قبل ' + ar(Math.floor(days / 7)) + ' أسابيع';
+    return t.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long' });
+  }
+  function vidId(v) { return v.youtube || v.youtubeId || v.videoId || ''; }
+  function ytId(url) {
+    if (!url) return '';
+    var m = String(url).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : '';
+  }
+  function bookOf(v) { return v.book || v.bookId || ''; }
+  function srcOf(v) { var u = v.video || ''; return /\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(u) ? u : ''; }
+  function hasVideo(v) { return !!(srcOf(v) || ytId(v.video) || vidId(v)); }
+  function thumbOf(v) {
+    if (v.thumb) return v.thumb;
+    if (v.poster) return v.poster;
+    var id = ytId(v.video) || vidId(v);
+    if (id) return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+    return st.covers[bookOf(v)] || 'assets/gg-books.webp';
+  }
+  function bookTitleOf(v) { return st.titles[bookOf(v)] || v.bookTitle || ''; }
+  function readLink(v) {
+    var bk = bookOf(v);
+    if (!bk) return '';
+    return '<a href="reader.html?b=' + encodeURIComponent(bk) + '">اقرا الكتاب ←</a>';
+  }
+  function metaOf(v, withDate) {
+    var parts = [];
+    var bt = bookTitleOf(v);
+    if (bt) parts.push('<span>' + esc(bt) + '</span>');
+    if (withDate && v.published) parts.push('<span>' + niceDate(v.published) + '</span>');
+    return parts.join(' · ');
+  }
+
+  function showSoon() {
+    gridEl.hidden = true;
+    gridEl.innerHTML = '';
+    playerEl.hidden = true;
+    nowT.hidden = true;
+    nowM.hidden = true;
+    soonEl.hidden = false;
+  }
+
+  /* الشبكة بتعرض كل الفيديوهات ما عدا اللي معروض في المشغّل دلوقتي — عشان مفيش تكرار */
+  function renderGrid() {
+    var rest = st.list.filter(function (v) { return v !== st.now; });
+    if (!rest.length) { gridEl.hidden = true; gridEl.innerHTML = ''; return; }
+    gridEl.hidden = false;
+    gridEl.innerHTML = rest.map(function (v, i) {
+      var live = hasVideo(v);
+      var bits = [];
+      if (v.duration) bits.push('<span class="dur">▶ ' + esc(v.duration) + '</span>');
+      var vr = rec(v.id);
+      if (vr.views) bits.push('<span class="vw">' + EYE_SVG + ' ' + fmt(vr.views) + '</span>');
+      var mt = metaOf(v, false);
+      if (mt) bits.push(mt);
+      return '<button class="vcard' + (live ? '' : ' pending') + '" type="button" data-i="' + i + '"' + (live ? '' : ' aria-disabled="true"') + '>' +
+        '<div class="th"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async">' +
+          (live ? '<div class="pl"><span>▶</span></div>' : '<div class="pl none"><span>قريباً</span></div>') + '</div>' +
+        '<div class="tt">' + esc(v.title || 'شرح كتاب') + '</div>' +
+        '<div class="mt">' + (bits.join(' · ') || 'من رفّ الكتب') + '</div>' +
+      '</button>';
+    }).join('');
+    Array.prototype.forEach.call(gridEl.querySelectorAll('.vcard img'), function (im) {
+      im.addEventListener('error', function () { im.onerror = null; im.src = 'assets/gg-books.webp'; });
+    });
+    Array.prototype.forEach.call(gridEl.querySelectorAll('.vcard'), function (b) {
+      b.addEventListener('click', function () {
+        var v = rest[+b.dataset.i];
+        if (!hasVideo(v)) return;
+        play(v);
+      });
+    });
+  }
+
+  function setMeta(v, withDate) {
+    nowT.textContent = v.title || 'شرح كتاب';
+    nowM.innerHTML = (metaOf(v, withDate) || 'من رفّ الكتب') + ' ' + readLink(v);
+  }
+
+  function showPoster(v) {
+    st.now = v;
+    playerEl.innerHTML = '<div class="ph" id="ph"><img id="phImg" src="' + esc(thumbOf(v)) + '" alt=""><div class="pl">▶</div></div>';
+    var ph = document.getElementById('ph');
+    if (ph) ph.addEventListener('click', function () { play(v); });
+    var im = document.getElementById('phImg');
+    if (im) im.addEventListener('error', function () { im.onerror = null; im.src = 'assets/gg-books.webp'; });
+    setMeta(v, true);
+    renderEng(v);
+  }
+
+  function play(v, silent) {
+    if (!v || !hasVideo(v)) return;
+    st.now = v;
+    var id = ytId(v.video) || vidId(v);
+    var file = srcOf(v) || v.src || '';
+    if (file) {
+      playerEl.innerHTML = '<video src="' + esc(file) + '" poster="' + esc(v.poster || v.thumb || '') + '" controls playsinline preload="metadata"></video>';
+      if (!silent) { try { var vd = playerEl.querySelector('video'); if (vd) vd.play(); } catch (e) {} }
+    } else if (id) {
+      playerEl.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) + '?rel=0&modestbranding=1&playsinline=1&autoplay=' + (silent ? '0' : '1') + '" title="' + esc(v.title || '') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    } else { return; }
+    playerEl.hidden = false;
+    nowT.hidden = false;
+    nowM.hidden = false;
+    setMeta(v, true);
+    renderEng(v);
+    renderGrid();
+    startViewTimer(v);
+    if (!silent) { try { playerEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+  }
+
+  /* المشاهدة بتتحسب بعد ٣٠ ثانية تشغيل حقيقي أو ٢٥٪ من مدة الفيديو (اللي ييجي الأول) */
+  var viewTimer = null;
+  function startViewTimer(v) {
+    if (viewTimer) { clearTimeout(viewTimer); viewTimer = null; }
+    try { if (localStorage.getItem('gg.viewed.' + v.id)) return; } catch (e) {}
+    var vd = playerEl.querySelector('video'), counted = false;
+    function done() { if (counted) return; counted = true; bumpView(v); }
+    if (vd) {
+      vd.addEventListener('timeupdate', function () {
+        var d = vd.duration || 0;
+        if (vd.currentTime >= 30 || (d && vd.currentTime >= d * 0.25)) done();
+      });
+      vd.addEventListener('play', function () { if (!viewTimer) viewTimer = setTimeout(done, 30000); });
+    } else {
+      viewTimer = setTimeout(done, 30000);
+    }
+  }
+
+  function paint() {
+    var list = st.videos.slice().sort(function (a, b) { return String(b.published || '').localeCompare(String(a.published || '')); });
+    st.list = list;
+    if (!list.length) { showSoon(); return; }
+    soonEl.hidden = true;
+    var live = list.filter(hasVideo);
+    if (!live.length) {
+      st.now = null;
+      playerEl.hidden = true; nowT.hidden = true; nowM.hidden = true;
+      renderGrid();
+      return;
+    }
+    playerEl.hidden = false; nowT.hidden = false; nowM.hidden = false;
+    showPoster(live[0]);
+    renderGrid();
+  }
+
+  var booksP = fetch(BOOKS, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    (j && j.books || []).forEach(function (b) {
+      if (!b || !b.id) return;
+      if (b.cover) st.covers[b.id] = b.cover;
+      if (b.title) st.titles[b.id] = b.title;
+    });
+    if (st.list.length) paint();
+  }).catch(function () {});
+
+  document.getElementById('cmtBtn').addEventListener('click', function () {
+    cmtsOpen = !cmtsOpen;
+    var c = document.getElementById('cmts'), b = document.getElementById('cmtBtn');
+    c.hidden = !cmtsOpen;
+    b.setAttribute('aria-expanded', cmtsOpen ? 'true' : 'false');
+    b.classList.toggle('on', cmtsOpen);
+    renderEng(st.now);
+    if (cmtsOpen) { try { c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+  });
+  document.getElementById('likeBtn').addEventListener('click', function () { toggleLike(st.now); });
+  document.getElementById('favBtn').addEventListener('click', function () { toggleFav(st.now); });
+  document.getElementById('cSend').addEventListener('click', function () {
+    var ta = document.getElementById('cText');
+    if (addComment(st.now, ta.value)) { ta.value = ''; }
+  });
+
+  var statsP = loadStats();
+
+  fetch(MANIFEST, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('no manifest');
+    return r.json();
+  }).then(function (j) {
+    st.videos = (j && (j.videos || j.items)) || [];
+    /* نرسم فورًا من المانيڤست، من غير ما نستنى عدّاد المشاهدات (لو الشبكة بطيئة أو الخدمة واقفة الكروت ما تفضلش فاضية) */
+    paint();
+    statsP.then(paint);
+  }).catch(function () {
+    booksP.then(function () { showSoon(); });
+    setTimeout(function () { if (gridEl.querySelector('.sk')) showSoon(); }, 1500);
+  });
+})();
+</script>
+</body>
+</html>

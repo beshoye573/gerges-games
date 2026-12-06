@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QX8FS9lrBUfap0gXrBWDL8B-VowLk2Jsza_pDUeQ6Ks" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<script src="assets/guard.js?v=4"></script>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>كتب جرجس | Gerges Games</title>
+<meta name="description" content="رفّ كتب جرجس: قصص مصوّرة وحكايات قصيرة بالعامية المصرية، تقراها على الموبايل أو تنزلها PDF.">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0910;--surface:#16131c;--surface2:#1e1a26;--ink:#f7f3f1;--muted:#a49ca6;--hair:#2a2431;--teal:#73a89a;--mint:#7fe0c3;--blue:#3b7fd1}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;padding:6px 0 16px;flex-wrap:wrap}
+  .topnav{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff}
+  .topnav a.on{background:rgba(59,127,209,.32);color:#fff;border-color:#5b9bea}
+  @media(max-width:560px){.topnav{width:100%;margin-inline-start:0;justify-content:flex-start}}
+  .logo-mark{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(115,168,154,.5)}
+  .brand{font-family:Bungee,system-ui,sans-serif;font-size:15px;text-decoration:none}
+  .hero{padding:6px 2px 12px}
+  .herorow{display:flex;align-items:center;gap:12px}
+  .heroart{width:78px;height:78px;flex:none;border-radius:20px;object-fit:cover;margin-inline-start:6px;box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07)}
+  @media (min-width:520px){ .heroart{width:96px;height:96px;border-radius:24px} }
+  .hero h1{margin:0;font-size:26px}
+  .hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+  .tools{margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}
+  .searchbox{position:relative;display:flex;align-items:center;max-width:560px;margin-inline-start:auto;width:100%}
+  .searchbox svg{position:absolute;inset-inline-start:14px;width:18px;height:18px;opacity:.55;pointer-events:none}
+  .searchbox input{width:100%;min-height:48px;padding:0 44px 0 44px;border-radius:16px;border:1.5px solid var(--hair);background:var(--surface);color:var(--ink);font-size:14.5px;font-family:inherit;outline:none}
+  .searchbox input::placeholder{color:#7d7688}
+  .searchbox input:focus{border-color:rgba(115,168,154,.7);box-shadow:0 0 0 3px rgba(115,168,154,.12)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--hair);background:var(--surface);color:#cfc7db;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .chip.on{background:rgba(127,224,195,.16);border-color:rgba(127,224,195,.6);color:#bff3e3}
+  .count{font-size:12.5px;color:#7f7789;padding:0 2px 2px}
+
+  .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+  @media(min-width:560px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+  @media(min-width:780px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(min-width:1000px){.shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .card{display:flex;flex-direction:column;gap:7px;text-decoration:none;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:8px;content-visibility:auto;contain-intrinsic-size:250px}
+  .card:active{transform:scale(.99)}
+  .card .cv{position:relative;width:100%;aspect-ratio:2/3;border-radius:11px;overflow:hidden;background:var(--surface2)}
+  .card .cv img{display:block;width:100%;height:100%;object-fit:cover}
+  .card h3{margin:0;font-size:13.5px;line-height:1.4;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .d{margin:0;font-size:11.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .card .info{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .card .info h3{margin:0}
+  @media(max-width:559px){
+    .shelf{grid-template-columns:1fr;gap:10px}
+    .card{flex-direction:row;align-items:center;gap:12px;padding:10px;border-radius:18px}
+    .card .cv{width:98px;flex:none;border-radius:13px}
+    .card .info{flex:1;gap:6px}
+    .card h3{font-size:16px;line-height:1.35}
+    .card .d{font-size:12.5px;-webkit-line-clamp:2}
+    .card .cat{font-size:11px}
+  }
+  .card .cat{align-self:flex-start;font-size:10.5px;font-weight:800;color:#9be6cf;background:rgba(127,224,195,.12);border:1px solid rgba(127,224,195,.28);border-radius:999px;padding:2px 8px}
+  .empty{text-align:center;padding:34px 10px;color:var(--muted);font-size:14px}
+  .empty img{width:120px;height:120px;border-radius:24px;margin-bottom:12px;opacity:.9}
+  .foot{margin-top:30px;text-align:center;color:#6f6879;font-size:12.5px;line-height:1.8}
+</style>
+<link rel="stylesheet" href="assets/polish.css?v=3">
+<style>
+.card.soon{opacity:.55;cursor:default;filter:grayscale(.35)}
+.card.soon:hover{transform:none;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo-mark" src="assets/logo-mark.png" alt="">
+    <a class="brand" href="index.html">Gerges Games</a>
+    <nav class="topnav"><a href="index.html">الرئيسية</a><a href="games.html">ألعاب</a><a href="matches.html">المباريات</a><a class="on" href="books.html">كتب</a><a href="explainers.html">فيديوهات الكتب</a><a href="videos.html">فيديوهات</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="herorow">
+      <img class="heroart" src="assets/gg-books.webp" alt="" width="78" height="78" loading="eager" decoding="async">
+      <div>
+        <h1>كتب جرجس</h1>
+        <p>قصص مصوّرة وحكايات بالعامية المصرية. اقراها هنا على طول.</p>
+      </div>
+    </div>
+  </section>
+
+  <p style="margin:0 2px 6px"><a href="explainers.html" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(115,168,154,.14);border:1.5px solid rgba(115,168,154,.5);color:#bff3e3;font-size:13px;font-weight:800;text-decoration:none">▶ فيديوهات الكتب — شرح لكتب الرفّ</a></p>
+
+  <div class="tools">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#cfc7db" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="دوّر على كتاب…" autocomplete="off" aria-label="بحث في الكتب">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count">بيحمّل الكتب…</div>
+  </div>
+
+  <div class="shelf" id="shelf"></div>
+  <p class="foot">كل الكتب من كتابة جرجس · كُتُب جِرجِس الترفيهي</p>
+</div>
+
+<script>
+(function () {
+  var MANIFEST = 'assets/books.json?v=326';
+  var PLACEHOLDER = 'assets/gg-books.webp';
+  var FALLBACK = [{
+    id: 'hakayat-gerges-comic-1',
+    title: 'حكايات جرجس — كتاب مصوّر',
+    desc: 'اتناشر حكاية بالعامية المصرية، مرسومة كوميكس.',
+    category: 'قصص مصوّرة',
+    dir: 'assets/books/hakayat-gerges-comic-1/',
+    pages: 15,
+    pdf: 'assets/books/hakayat-gerges-comic-1.pdf',
+    cover: 'assets/books/hakayat-gerges-comic-1-cover.png',
+    order: 1
+  }];
+  var ALL = [], CAT = 'الكل', Q = '';
+  var shelf = document.getElementById('shelf');
+  var chipsBox = document.getElementById('chips');
+  var countBox = document.getElementById('count');
+  var qBox = document.getElementById('q');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function catOf(b) {
+    if (b.category) return String(b.category);
+    if (Array.isArray(b.cats) && b.cats.length) return String(b.cats[0]);
+    if (Array.isArray(b.tags) && b.tags.length) return String(b.tags[0]);
+    return 'عام';
+  }
+  function coverOf(b) {
+    var p = b.cover || ('assets/books/' + (b.id || '') + '-cover.webp');
+    if (p.indexOf('/covers/') > -1 && p.indexOf('?') < 0) p += '?v=2';
+    return p;
+  }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+
+  function cardHTML(b) {
+    var id = b.id || '';
+    var href = 'reader.html?b=' + encodeURIComponent(id);
+    var img = '<img src="' + esc(coverOf(b)) + '" alt="" width="300" height="450" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + PLACEHOLDER + '\'">';
+    var pagesTxt = b.pages ? (' · ' + ar(b.pages) + ' صفحة') : '';
+    if (!b.pages) {
+      return '<div class="card soon" aria-disabled="true">' +
+        '<div class="cv">' + img + '</div>' +
+        '<div class="info">' +
+          '<h3>' + esc(b.title || 'كتاب') + '</h3>' +
+          '<p class="d">' + esc(b.desc || '') + '</p>' +
+          '<span class="cat">' + esc(catOf(b)) + ' · قريبًا</span>' +
+        '</div>' +
+      '</div>';
+    }
+    return '<a class="card" href="' + href + '">' +
+      '<div class="cv">' + img + '</div>' +
+      '<div class="info">' +
+        '<h3>' + esc(b.title || 'كتاب') + '</h3>' +
+        '<p class="d">' + esc(b.desc || '') + '</p>' +
+        '<span class="cat">' + esc(catOf(b)) + pagesTxt + '</span>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function buildChips() {
+    var seen = {}, cats = ['الكل'];
+    ALL.forEach(function (b) {
+      var c = catOf(b);
+      if (!seen[c]) { seen[c] = 1; cats.push(c); }
+    });
+    chipsBox.innerHTML = cats.map(function (c) {
+      return '<button type="button" class="chip' + (c === CAT ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function paint() {
+    var q = norm(Q);
+    var list = ALL.filter(function (b) {
+      if (CAT !== 'الكل' && catOf(b) !== CAT) return false;
+      if (!q) return true;
+      return norm(b.title).indexOf(q) >= 0 || norm(b.desc).indexOf(q) >= 0 || norm(catOf(b)).indexOf(q) >= 0;
+    });
+    if (!list.length) {
+      shelf.innerHTML = '<div class="empty" style="grid-column:1/-1"><img src="' + PLACEHOLDER + '" alt=""><p>مفيش كتاب بالاسم ده. جرّب كلمة تانية.</p></div>';
+    } else {
+      shelf.innerHTML = list.map(cardHTML).join('');
+    }
+    countBox.textContent = ar(list.length) + ' كتاب' + (list.length !== ALL.length ? ' من ' + ar(ALL.length) : '');
+  }
+
+  function setBooks(list) {
+    ALL = (Array.isArray(list) && list.length ? list : FALLBACK).slice().sort(function (a, b) {
+      return (a.order || 9999) - (b.order || 9999) || String(a.title || '').localeCompare(String(b.title || ''), 'ar');
+    });
+    buildChips();
+    paint();
+  }
+
+  var t = null;
+  qBox.addEventListener('input', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { Q = qBox.value; paint(); }, 120);
+  });
+  chipsBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    CAT = b.getAttribute('data-c');
+    [].forEach.call(chipsBox.querySelectorAll('.chip'), function (c) { c.classList.toggle('on', c === b); });
+    paint();
+  });
+
+  setBooks(FALLBACK);
+  fetch(MANIFEST, { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && Array.isArray(d.books) && d.books.length) setBooks(d.books); })
+    .catch(function () { /* بيسيب النسخة المحفوظة زي ما هي */ });
+})();
+</script>
+<script src="assets/visits.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QX8FS9lrBUfap0gXrBWDL8B-VowLk2Jsza_pDUeQ6Ks" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<script src="assets/guard.js?v=4"></script>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>ألعاب | Gerges Games</title>
+<meta name="description" content="ألعاب مجانية تلعبها في المتصفح على موبايلك: طاولة، دومينو، كونكت ٤، سودوكو، سوليتير، الثعبان، كانسة الألغام، الذاكرة، لودو، شطرنج، إكس-أو، 2048 و3D — من غير تحميل.">
+<link rel="icon" href="assets/logo-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gerges Games">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ألعاب | Gerges Games">
+<meta property="og:description" content="إكس-أو، 2048، لودو، شطرنج، و3D — تلعبها على الموبايل من غير تحميل.">
+<meta property="og:image" content="https://gergesgames.surge.sh/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0910;--surface:#16131c;--surface2:#1e1a26;--ink:#f7f3f1;--muted:#a49ca6;--hair:#2a2431;--teal:#73a89a;--red:#ff7b8a;--gold:#e8c66a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;padding:6px 0 16px}
+  .top{flex-wrap:wrap}
+  .topnav{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a,.topnav button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff}
+  .topnav a:hover,.topnav button:hover{background:rgba(59,127,209,.3);color:#fff;border-color:#5b9bea}
+  .topnav a.on{background:rgba(59,127,209,.32);color:#fff;border-color:#5b9bea}
+  .topnav a.nav-cta{background:#3b7fd1;border-color:#3b7fd1;color:#fff;box-shadow:0 4px 14px rgba(59,127,209,.42)}
+  .topnav a.nav-cta:hover{background:#4a8ee0;border-color:#4a8ee0}
+  .topnav .auth-who{font-size:12.5px;color:#9fb2c9;max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+  .topnav .auth-out{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .topnav .auth-out:hover{background:rgba(59,127,209,.3);color:#fff}
+  @media(max-width:560px){.topnav{width:100%;margin-inline-start:0;justify-content:flex-start}}
+  .logo-mark{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(115,168,154,.5)}
+  .brand{font-family:Bungee,system-ui,sans-serif;font-size:15px;letter-spacing:0;text-decoration:none}
+  .hero{padding:6px 2px 14px}
+  .hero h1{margin:0;font-size:26px}
+  .hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .herorow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .heroart{width:78px;height:78px;flex:none;border-radius:20px;object-fit:cover;margin-inline-start:6px;box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07)}
+  @media (min-width:520px){ .heroart{width:96px;height:96px;border-radius:24px} }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
+  @media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr);gap:12px}}
+  @media(min-width:860px){.grid{grid-template-columns:repeat(5,1fr);gap:14px}}
+  .card{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .card .ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;background:var(--surface2);border:1px solid var(--hair);flex:none}
+  .card h2{margin:0;font-size:12.5px;line-height:1.25;min-height:32px;display:flex;align-items:center}
+  .card p{display:none;margin:0;font-size:12px;color:var(--muted)}
+  @media(min-width:560px){.card h2{font-size:14px}.card p{display:block}}
+  .card .go{margin:0;width:100%;min-height:32px;padding:0 8px;border-radius:999px;border:1px solid transparent;background:var(--teal);color:#06201b;font:inherit;font-size:12px;font-weight:800;cursor:pointer;flex:none}
+  .card .go:active{transform:scale(.97)}
+
+  /* ستيج اللعبة */
+  .stage{position:fixed;inset:0;background:#0b0910;z-index:120;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .stage[open]{display:block}
+  .stage-bar{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0b0910;border-bottom:1px solid var(--hair);backdrop-filter:blur(8px);z-index:2}
+  .stage-bar h2{margin:0;font-size:16px}
+  .stage-bar .x{margin-inline-start:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--hair);background:var(--surface2);color:var(--ink);font-size:18px;cursor:pointer}
+  .stage-body{padding:16px 14px 44px;max-width:560px;margin:0 auto}
+  .muted{color:var(--muted);font-size:13px}
+  .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--hair);background:var(--surface2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--teal);color:#06201b;border-color:transparent}
+  .btn.on{background:var(--teal);color:#06201b;border-color:transparent}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .status{min-height:26px;font-size:14px;font-weight:700;margin:8px 0}
+  #cards .resume{display:flex;align-items:center;gap:6px;width:100%;margin:2px 0 6px;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid rgba(115,168,154,.45);background:linear-gradient(90deg,rgba(115,168,154,.18),rgba(115,168,154,.05));color:#d9fff2;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:start}
+  #cards .resume b{font-weight:900;color:#fff}
+  #cards .resume:active{transform:scale(.99)}
+  #cards .sechead{display:flex;align-items:center;gap:8px;margin:20px 2px 10px;font-size:16px;font-weight:900}
+  #cards .sechead span{font-size:11.5px;font-weight:800;color:#8fe3bd;background:rgba(115,168,154,.16);border:1px solid rgba(115,168,154,.35);border-radius:999px;padding:1px 8px}
+  #cards .grid{margin-top:0}
+  #cards .card{position:relative;overflow:hidden}
+  #cards .card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120px 60px at 50% 0%,rgba(115,168,154,.16),transparent 70%)}
+  #cards .card .ico{font-size:20px}
+  #cards .sechead:first-child{margin-top:6px}
+  [hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="assets/skin.css?v=3">
+<link rel="stylesheet" href="assets/polish.css?v=3">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo-mark" src="assets/logo-mark.png" alt="">
+    <a class="brand" href="index.html">Gerges Games</a>
+    <nav class="topnav"><a href="index.html">الرئيسية</a><a class="on" href="games.html">ألعاب</a><a href="videos.html">فيديوهات</a><a href="matches.html">المباريات</a><a href="books.html">كتب</a><a href="explainers.html">فيديوهات الكتب</a><span data-auth-nav></span></nav>
+  </header>
+
+  <section class="hero">
+    <div class="herorow">
+      <img class="heroart" src="assets/gg-games.webp" alt="" width="78" height="78" loading="eager" decoding="async">
+      <div>
+        <h1>ألعاب</h1>
+        <p>العب على طول من غير تحميل. كلها شغالة باللمس على الموبايل.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="cards"></div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="stage-bar">
+    <h2 id="stageTitle">لعبة</h2>
+    <button class="x" id="stageClose" type="button" aria-label="قفل">✕</button>
+  </div>
+  <div class="stage-body" id="mount"></div>
+</div>
+
+<script src="assets/auth.js?v=6"></script>
+<script src="assets/pwa.js?v=4"></script>
+<script src="assets/games.js?v=4"></script>
+<script src="assets/visits.js?v=4"></script>
+</body>
+</html>

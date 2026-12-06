@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QX8FS9lrBUfap0gXrBWDL8B-VowLk2Jsza_pDUeQ6Ks" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<script src="assets/guard.js?v=5"></script>
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gerges Games">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>المباريات | Gerges Games</title>
+<meta name="description" content="مواعيد مباريات كرة القدم ونتايجها لحظة بلحظة: الدوري الإنجليزي والإسباني والإيطالي والألماني والفرنسي ودوري أبطال أوروبا وأفريقيا — الشهر ده والشهرين الجايين.">
+<link rel="icon" href="assets/logo-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gerges Games">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="المباريات | Gerges Games">
+<meta property="og:description" content="مواعيد ونتايج المباريات لحظة بلحظة — الدوريات الكبيرة وأبطال أوروبا وأفريقيا.">
+<meta property="og:image" content="https://gergesgames.surge.sh/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0910;--surface:#16131c;--surface2:#1e1a26;--ink:#f7f3f1;--muted:#a49ca6;--hair:#2a2431;--teal:#73a89a;--red:#ff7b8a;--gold:#e8c66a;--blue:#3b7fd1}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;padding:6px 0 16px;flex-wrap:wrap}
+  .topnav{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .topnav a,.topnav button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff}
+  .topnav a:hover,.topnav button:hover{background:rgba(59,127,209,.3);color:#fff;border-color:#5b9bea}
+  .topnav a.on{background:rgba(59,127,209,.32);color:#fff;border-color:#5b9bea}
+  .topnav a.nav-cta{background:#3b7fd1;border-color:#3b7fd1;color:#fff;box-shadow:0 4px 14px rgba(59,127,209,.42)}
+  .topnav a.nav-cta:hover{background:#4a8ee0;border-color:#4a8ee0}
+  .topnav .auth-who{font-size:12.5px;color:#9fb2c9;max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+  .topnav .auth-out{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(59,127,209,.55);background:rgba(59,127,209,.14);color:#cfe4ff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .topnav .auth-out:hover{background:rgba(59,127,209,.3);color:#fff}
+  @media(max-width:560px){.topnav{width:100%;margin-inline-start:0;justify-content:flex-start}}
+  .logo-mark{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(115,168,154,.5)}
+  .brand{font-family:Bungee,system-ui,sans-serif;font-size:15px;letter-spacing:0;text-decoration:none}
+  .hero{padding:6px 2px 10px}
+  .hero h1{margin:0;font-size:26px}
+  .hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .herorow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .heroart{width:78px;height:78px;flex:none;border-radius:20px;object-fit:cover;margin-inline-start:6px;box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.07)}
+  @media (min-width:520px){ .heroart{width:96px;height:96px;border-radius:24px} }
+  .empty .emptyart{display:block;width:118px;height:118px;margin:0 auto 8px;border-radius:24px;opacity:.95}
+  .muted{color:var(--muted);font-size:13px}
+
+  /* تابات الشهور */
+  .months{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px}
+  .months button{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--hair);background:var(--surface2);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .months button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(59,127,209,.4)}
+  .leagues{display:flex;gap:8px;overflow-x:auto;padding:0 2px 12px;margin:0 -2px}
+  .leagues button{flex:0 0 auto;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .leagues button.on{color:#fff;border-color:rgba(59,127,209,.7);background:rgba(59,127,209,.22)}
+
+  /* تابات: المباريات / التوقعات */
+  .ptabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--hair);border-radius:999px;padding:4px}
+  .ptabs .ptab{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .16s ease,color .16s ease}
+  .ptabs .ptab.on{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(59,127,209,.4)}
+  /* صندوق كتابة التوقع */
+  .pent{background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:14px}
+  .pent-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:800;font-size:14px;margin-bottom:6px}
+  .pent-s{font-size:11.5px;color:var(--muted);font-weight:600}
+  .pent-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #221d2e}
+  .pent-meta{flex:1;min-width:0}
+  .pent-lg{font-size:11px;color:var(--muted);margin-bottom:2px}
+  .pent-tm{font-size:12.5px;font-weight:700;line-height:1.35}
+  .pent-when{font-size:11px;color:var(--muted);margin-top:2px}
+  .pent-in{display:flex;align-items:center;gap:6px;flex:none}
+  .pent-in input{width:44px;min-height:38px;text-align:center;border-radius:10px;border:1px solid var(--hair);background:#1e1a26;color:#fff;font:inherit;font-weight:800;font-variant-numeric:tabular-nums}
+  .pent-in .pent-x{color:var(--muted);font-weight:800}
+  .pent-in button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(59,127,209,.55);background:rgba(59,127,209,.18);color:#cfe4ff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .pent-in button.on{border-color:rgba(127,224,195,.6);background:rgba(127,224,195,.16);color:#9fe8d2}
+  .pent-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:14px 6px}
+
+  .note{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .note b{color:var(--gold)}
+  .day{margin:18px 0 8px;font-size:14px;font-weight:800;color:#cfe4ff;display:flex;align-items:center;gap:8px}
+  .day .cnt{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .m{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:12px 14px;margin-bottom:10px;position:relative;overflow:hidden}
+  .m.live{border-color:rgba(224,75,66,.6);box-shadow:0 0 0 1px rgba(224,75,66,.25),0 8px 22px rgba(0,0,0,.35)}
+  .m .lg{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+  .m .row2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+  .m .tm{display:flex;align-items:center;gap:8px;min-width:0}
+  .m .tm img{width:26px;height:26px;object-fit:contain;flex:none}
+  .m .tm span{font-size:12.5px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+  .m .tm.home{flex-direction:row;text-align:right}
+  .m .tm.away{flex-direction:row-reverse;text-align:left}
+  .m .mid{text-align:center;min-width:78px}
+  .m .sc{font-size:19px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;display:flex;justify-content:center;align-items:center;gap:7px}
+  .m .sc.pre{font-size:13px;font-weight:800;letter-spacing:2px;color:#8d8590}
+  .m .st{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .m .st.live{color:#ff8f86;font-weight:800}
+  .m .st.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5a4d;margin-inline-end:5px;vertical-align:middle;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  /* === تزويق كروت الماتشات === */
+  .m{background:linear-gradient(168deg,#1b1627 0%,#15111d 52%,#121019 100%);border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.34);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+  .m:active{transform:scale(.996)}
+  .m::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:
+      radial-gradient(260px 100px at 100% 0%,rgba(115,168,154,.13),transparent 72%),
+      radial-gradient(220px 90px at 0% 100%,rgba(59,127,209,.11),transparent 74%),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 12px);}
+  .m.live{background:linear-gradient(168deg,#251a20 0%,#1a1219 55%,#141019 100%)}
+  .m .lg{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#d3ccd8;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:2px 9px;margin-bottom:10px;position:relative;z-index:1}
+  .m .lg::before{content:'';width:6px;height:6px;border-radius:50%;background:#73a89a;box-shadow:0 0 8px rgba(115,168,154,.85);flex:none}
+  .m.live .lg::before{background:#ff5a4d;box-shadow:0 0 8px rgba(255,90,77,.9)}
+  .m .tm img{width:30px;height:30px;object-fit:contain;padding:3px;border-radius:10px;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.09);filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+  .m.pre .tm img{width:26px;height:26px;padding:2px;border-radius:9px}
+  .m .mid{position:relative;z-index:1}
+  .m .sc{font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+  .m .sc.pre{color:#a49ca6}
+  .m .st{position:relative;z-index:1}
+  .m .row2{position:relative;z-index:1}
+  .m .goals,.m .mine,.m .vt{position:relative;z-index:1}
+  @keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .m{animation:cardIn .26s ease both}
+  @media (prefers-reduced-motion:reduce){.m{animation:none}}
+  .m .goals{margin-top:9px;padding-top:8px;border-top:1px dashed var(--hair);font-size:12px;color:#cfc7d2;display:flex;flex-direction:column;gap:3px}
+  .m .goals .g{display:flex;gap:6px}
+  .m .goals .g .min{color:var(--gold);font-weight:800;min-width:34px}
+  .m .flash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;background:rgba(224,75,66,.92);animation:flash 2.4s forwards;pointer-events:none}
+  @keyframes flash{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+  .empty{padding:26px 8px;text-align:center;color:var(--muted);font-size:13.5px}
+  .skel{height:82px;border-radius:16px;background:linear-gradient(90deg,#16131c,#1f1a29,#16131c);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  .refreshbar{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+  .refreshbar button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(115,168,154,.55);background:rgba(115,168,154,.14);color:#d8f3ea;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .refreshbar button:active{transform:scale(.98)}
+  .refreshbar button .ri{font-size:15px;display:inline-block}
+  .refreshbar button.busy{opacity:.75;cursor:progress}
+  .refreshbar button.busy .ri{animation:spin 900ms linear infinite}
+  .refreshbar .rnote{font-size:11.5px;color:var(--muted)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- توقع المباريات ---------- */
+  .m .pred{flex:none;min-width:16px;height:16px;padding:0 3px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;color:#a99fbb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+  .m .pred[data-known="1"]{color:#ffe1a0;background:rgba(232,198,106,.16);border-color:rgba(232,198,106,.42)}
+  .m .tm.home .pred{order:9;margin-inline-start:6px}
+  .m .tm.away .pred{order:9;margin-inline-end:6px}
+  .m .mid.midp{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px}
+  .m .think{position:relative;width:44px;height:44px;display:block;margin:0 auto}
+  .m .think img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 8px rgba(34,211,238,.28);animation:tkBob 2.4s ease-in-out infinite paused,tkGlow 2.4s ease-in-out infinite paused}
+  .m .think .tk-dots{position:absolute;top:-5px;inset-inline-end:-3px;display:flex;gap:2px;align-items:flex-end}
+  .m .think .tk-dots i{width:4px;height:4px;border-radius:50%;background:#cfe9e1;box-shadow:0 0 4px rgba(207,233,225,.6);opacity:0;animation:tkDot 2.4s ease-in-out infinite paused}
+  .m .think .tk-dots i:nth-child(2){animation-delay:.22s;width:5px;height:5px}
+  .m .think .tk-dots i:nth-child(3){animation-delay:.44s;width:6px;height:6px}
+  .m .think.on img,.m .think.on .tk-dots i{animation-play-state:running}
+  @keyframes tkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  @keyframes tkGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 0 5px rgba(34,211,238,.22)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.20),0 0 12px 2px rgba(34,211,238,.55)}}
+  @keyframes tkDot{0%,100%{opacity:0;transform:scale(.55)}18%,58%{opacity:1;transform:scale(1)}}
+  .m .predline{margin-top:0;display:flex;align-items:center;gap:3px;justify-content:center;white-space:nowrap;font-size:10px}
+  .m .predlbl{font-size:9.5px;font-weight:800;color:#cfe9e1;background:rgba(115,168,154,.16);border:1px solid rgba(115,168,154,.35);border-radius:5px;padding:1px 4px;letter-spacing:.2px}
+  @media (prefers-reduced-motion:reduce){ .m .think img,.m .think .tk-dots i{animation:none!important} .m .think .tk-dots i{opacity:.85} }
+  @media (min-width:520px){ .m .think{width:52px;height:52px} .m .mid.midp{min-width:84px} }
+  .m.pre .tm{gap:4px}
+  .m.pre .tm span{font-size:11px;line-height:1.15;overflow-wrap:anywhere}
+  .m.pre .tm img{width:20px;height:20px}
+  /* ---------- الفرق المفضلة ---------- */
+  .favchip{border-color:rgba(232,198,106,.5)!important;background:rgba(232,198,106,.12)!important;color:#ffe1a0!important}
+  .favchip.on{background:rgba(232,198,106,.3)!important;border-color:#e8c66a!important;color:#fff!important}
+  .favchip .favn{font-weight:800;opacity:.9}
+  .favpick{min-width:38px;padding:0 10px!important}
+  body.favmode #months{display:none}
+  .favwrap{position:fixed;inset:0;z-index:200;background:rgba(4,3,8,.74);display:flex;align-items:flex-end;justify-content:center}
+  .favsheet{width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;background:#12101a;border:1px solid #2a2431;border-radius:20px 20px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+  @media(min-width:620px){.favwrap{align-items:center}.favsheet{border-radius:20px}}
+  .favhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .favhead h3{margin:0;font-size:16px}
+  .favx{margin-inline-start:auto;width:38px;height:38px;border-radius:12px;border:1px solid #2a2431;background:#1e1a26;color:#f7f3f1;font-size:16px;cursor:pointer}
+  .favhint{margin:0 0 8px;font-size:12.5px;color:#a49ca6;line-height:1.5}
+  .favq{width:100%;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #2a2431;background:#1e1a26;color:#f7f3f1;font:inherit;font-size:14px;outline:none}
+  .favlist{margin-top:10px;overflow-y:auto;flex:1;min-height:120px;-webkit-overflow-scrolling:touch}
+  .favlg{position:sticky;top:0;background:#12101a;color:#7fe0c3;font-size:11.5px;font-weight:900;padding:6px 2px}
+  .favrow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:4px 8px;border-radius:12px;border:1px solid transparent;background:transparent;color:#f7f3f1;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:start}
+  .favrow.on{background:rgba(232,198,106,.1);border-color:rgba(232,198,106,.35)}
+  .favrow img,.favph{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#1e1a26;flex:none}
+  .favname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .favstar{color:#e8c66a;font-size:17px}
+  .favempty{padding:18px;text-align:center;color:#a49ca6;font-size:13px}
+  .favfoot{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid #2a2431;margin-top:8px}
+  .favcnt{font-size:12px;color:#a49ca6;font-weight:700}
+  .favdone{margin-inline-start:auto;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:#7fe0c3;color:#07231c;font:inherit;font-weight:900;cursor:pointer}
+  /* ---------- توقع المستخدم ---------- */
+  .m .mine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.08)}
+  .m .mpadd{min-height:34px;padding:0 12px;border-radius:999px;border:1px dashed rgba(127,224,195,.45);background:rgba(127,224,195,.08);color:#bff3e3;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .m .mpval{font-size:12.5px;font-weight:800;color:#cfe9e1}
+  .m .mpval b{font-size:14px;color:#fff}
+  .m .mpok{font-size:11.5px;font-weight:900;color:#0b2a20;background:#7fe0c3;border-radius:999px;padding:2px 9px}
+  .m .mpnear{font-size:11.5px;font-weight:900;color:#ffe1a0;background:rgba(232,198,106,.16);border:1px solid rgba(232,198,106,.4);border-radius:999px;padding:2px 9px}
+  .m .mpbad{font-size:11.5px;font-weight:900;color:#ffb3a8;background:rgba(255,123,138,.14);border:1px solid rgba(255,123,138,.35);border-radius:999px;padding:2px 9px}
+  .m .mpsite{font-size:11.5px;font-weight:800;color:#9fb2c9;background:rgba(59,127,209,.14);border:1px solid rgba(59,127,209,.35);border-radius:999px;padding:2px 9px}
+  .m .mpedit,.m .mpdel{margin-inline-start:auto;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid #2a2431;background:#1e1a26;color:#cfc7db;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+  .m .mpdel{margin-inline-start:0;color:#ffb3a8}
+  .mprow{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:10px 0 4px}
+  .mpside{display:flex;flex-direction:column;gap:6px;align-items:center;flex:1;min-width:0}
+  .mpside span{font-size:12px;color:#a49ca6;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mpside input{width:100%;max-width:110px;min-height:56px;text-align:center;font-size:24px;font-weight:900;font-family:inherit;border-radius:14px;border:1.5px solid #2a2431;background:#1e1a26;color:#fff;outline:none}
+  .mpside input:focus{border-color:rgba(127,224,195,.7)}
+  .mpx{font-size:20px;font-weight:900;color:#a49ca6;padding-bottom:14px}
+  .mpclear{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,123,138,.4);background:rgba(255,123,138,.12);color:#ffb3a8;font:inherit;font-weight:800;cursor:pointer}
+  /* ---------- تصويت الجمهور ---------- */
+  .m .vt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;position:relative}
+  .m .vtb{position:relative;flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid #2a2431;background:#1e1a26;color:#cfc7db;font:inherit;cursor:pointer;overflow:hidden;padding:0}
+  .m .vtb.on{border-color:rgba(127,224,195,.75);box-shadow:0 0 0 1px rgba(127,224,195,.35) inset}
+  .m .vtfill{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(127,224,195,.16);transition:width .35s ease}
+  .m .vtb.d .vtfill{background:rgba(232,198,106,.16)}
+  .m .vtb.a .vtfill{background:rgba(255,123,138,.16)}
+  .m .vtin{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 4px;min-height:44px}
+  .m .vtin img{width:24px;height:24px;object-fit:contain}
+  .m .vtlbl{font-size:12px;font-weight:800}
+  .m .vtp{font-size:11px;font-weight:900;color:#9be6cf}
+  .m .vtb.d .vtp{color:#ffe1a0}
+  .m .vtb.a .vtp{color:#ffb3a8}
+  .m .vtmeta{flex:1 0 100%;font-size:11px;color:#8b8398;font-weight:700;margin-top:1px}
+  .m .vtb.on .vtin::after{content:'✓';position:absolute;top:2px;inset-inline-end:5px;font-size:9px;color:#7fe0c3}
+  [hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="assets/skin.css?v=3">
+<link rel="stylesheet" href="assets/polish.css?v=3">
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo-mark" src="assets/logo-mark.png" alt="">
+    <a class="brand" href="index.html">Gerges Games</a>
+    <nav class="topnav"><a href="index.html">الرئيسية</a><a href="games.html">ألعاب</a><a class="on" href="matches.html">المباريات</a><a href="videos.html">فيديوهات</a><a href="explainers.html">فيديوهات الكتب</a><span data-auth-nav></span></nav>
+  </header>
+
+  <section class="hero">
+    <div class="herorow">
+      <img class="heroart" src="assets/gg-matches.webp" alt="" width="78" height="78" loading="eager" decoding="async">
+      <div>
+        <h1>المباريات</h1>
+        <p>مواعيد ونتايج المباريات. النتيجة بتتحدّث لوحدها كل دقيقة في الماتشات الشغالة.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="refreshbar">
+    <button type="button" id="refreshBtn"><span class="ri">↻</span> حدّث النتائج</button>
+    <div class="ptabs" role="tablist" aria-label="المباريات والتوقعات">
+      <button type="button" class="ptab on" id="tabMatches" role="tab" aria-selected="true" aria-controls="paneMatches">المباريات</button>
+      <button type="button" class="ptab" id="tabPreds" role="tab" aria-selected="false" aria-controls="panePreds">التوقعات</button>
+    </div>
+    <span class="rnote" id="refreshNote"></span>
+  </div>
+
+  <div id="paneMatches" role="tabpanel" aria-labelledby="tabMatches">
+    <div class="months" id="months"></div>
+    <div class="leagues" id="leagues"></div>
+    <div class="note" id="note" hidden></div>
+    <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+
+  <div id="panePreds" role="tabpanel" aria-labelledby="tabPreds" hidden>
+    <div id="predEntry"></div>
+    <div id="predBoard"></div>
+  </div>
+</div>
+
+<script src="assets/auth.js?v=6"></script>
+<script src="assets/pwa.js?v=4"></script>
+<script src="assets/matches.js?v=82"></script>
+<script src="assets/visits.js?v=4"></script>
+<script src="assets/predictions.js?v=1" defer></script>
+</body>
+</html>
